@@ -2,9 +2,19 @@ import { notFound } from "next/navigation";
 import { getWeddingInviteBySlug } from "@/server/db/queries/wedding";
 import { PublicWeddingView } from "@/components/animated-invite/public-wedding-view";
 import { platform, pageTitle } from "@/lib/platform";
+import { getDemoInviteData } from "@/lib/demo-invite-data";
+import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 import type { Metadata } from "next";
 
 const demo = platform.demoData;
+
+type StoredInvite = NonNullable<Awaited<ReturnType<typeof getWeddingInviteBySlug>>>;
+
+function getFullSample(invite: StoredInvite) {
+  const template = getAnimatedTemplate(invite.templateId);
+  if (invite.isPaid || !template?.showsOnlySampleUntilPaid) return null;
+  return { ...getDemoInviteData(invite.templateId), slug: invite.slug };
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -18,12 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: pageTitle("Invite Not Found") };
   }
 
-  const names = [invite.groomName, invite.brideName].filter(Boolean).join(" & ");
+  const { groomName, brideName, story } = getFullSample(invite) ?? invite;
+  const names = [groomName, brideName].filter(Boolean).join(" & ");
 
   return {
     title: names ? `${names} - Wedding Invite` : pageTitle("Wedding Invite"),
-    description: invite.story
-      ? invite.story.slice(0, 160)
+    description: story
+      ? story.slice(0, 160)
       : "You're invited to celebrate our special day!",
   };
 }
@@ -37,6 +48,12 @@ export default async function PublicWeddingPage({ params }: Props) {
   }
 
   const isDemo = !invite.isPaid;
+
+  const fullSample = getFullSample(invite);
+
+  if (fullSample) {
+    return <PublicWeddingView invite={fullSample} isDemo />;
+  }
 
   return (
     <PublicWeddingView

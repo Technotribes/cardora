@@ -102,6 +102,54 @@ const religionHashtagMap: Record<TemplateReligion, string> = {
 /*  Main export                                                                */
 /* -------------------------------------------------------------------------- */
 
+const SAMPLE_LEAD_DAYS = 300;
+const SATURDAY = 6;
+
+function getKeepsakeSample(): Partial<InviteData> {
+  const wedding = new Date();
+  wedding.setUTCDate(wedding.getUTCDate() + SAMPLE_LEAD_DAYS);
+  wedding.setUTCDate(wedding.getUTCDate() + ((SATURDAY - wedding.getUTCDay() + 7) % 7));
+
+  const dayLabel = (offset: number) => {
+    const day = new Date(wedding);
+    day.setUTCDate(day.getUTCDate() + offset);
+    return day.toLocaleDateString(platform.formatLocale, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  };
+
+  return {
+    weddingDate: wedding.toISOString().slice(0, 10),
+    weddingTime: "4:00 PM",
+    receptionDate: null,
+    heroImage: null,
+    couplePhoto: null,
+    backgroundImage: null,
+    galleryImages: [],
+    events: [
+      { name: "Family Dinner", date: dayLabel(-2), venue: "The Orchard Room", time: "7:00 PM" },
+      { name: "Garden Social", date: dayLabel(-1), venue: "Rose Garden Villa", time: "5:00 PM" },
+      { name: "Guest Arrival", date: dayLabel(0), venue: "Garden Terrace", time: "3:15 PM" },
+      { name: "Ceremony", date: dayLabel(0), venue: demo.venue, time: "4:00 PM" },
+      { name: "Dinner", date: dayLabel(0), venue: demo.venue, time: "6:30 PM" },
+      { name: "Dancing", date: dayLabel(0), venue: demo.venue, time: "8:30 PM" },
+    ],
+    extraData: {
+      hashtag: "#JamesAndAlexandra",
+      thingsToKnow: [
+        { label: "Dress Code", detail: "Garden formal in soft, natural colours. Block heels are kindest to the lawn." },
+        { label: "Transportation", detail: "A shuttle leaves the hotel lobby at 2:45 PM and returns at midnight." },
+        { label: "Accommodation", detail: "Rooms are held at a nearby hotel. Mention our names when you book." },
+        { label: "Gifts", detail: "Your presence is the only gift we need. A handwritten wish would be treasured." },
+      ],
+    },
+  };
+}
+
 export function getDemoInviteData(templateId: string): InviteData {
   const category = getTemplateCategory(templateId);
   const template = getAnimatedTemplate(templateId);
@@ -143,6 +191,10 @@ export function getDemoInviteData(templateId: string): InviteData {
         ? [...religionThingsToKnowMap[religion]]
         : [...demo.thingsToKnow],
     };
+  }
+
+  if (templateId === "jardin-eternel") {
+    return { ...base, ...getKeepsakeSample() };
   }
 
   return base;
