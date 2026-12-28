@@ -41,6 +41,23 @@ export async function getInviteById(inviteId: string, userId: string) {
   return results[0] ?? null;
 }
 
+export async function getUnpaidInviteByTemplate(userId: string, templateId: string) {
+  const results = await db
+    .select()
+    .from(weddingInvite)
+    .where(
+      and(
+        eq(weddingInvite.userId, userId),
+        eq(weddingInvite.templateId, templateId),
+        eq(weddingInvite.isPaid, false),
+      ),
+    )
+    .orderBy(sql`${weddingInvite.updatedAt} desc`)
+    .limit(1);
+
+  return results[0] ?? null;
+}
+
 export async function createInvite(
   userId: string,
   data: CreateWeddingInviteInput,

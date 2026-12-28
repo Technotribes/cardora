@@ -3,22 +3,15 @@ import { z } from "zod";
 import { getApiSession } from "@/server/auth-helpers";
 import { getRazorpay } from "@/lib/razorpay";
 import { createPayment } from "@/server/db/queries/payment";
+import { priceOrder } from "@/server/payments";
+
+const CURRENCY = "CAD";
 
 const createOrderSchema = z.object({
-  amount: z.number().int().min(100).max(100_000_00),
-  currency: z.string().length(3).regex(/^[A-Za-z]{3}$/),
-  purpose: z.enum([
-    "card_unlock",
-    "business_card",
-    "invite_unlock",
-    "animated_invite",
-    "cart_checkout",
-    "template_purchase",
-    "payment",
-  ]),
+  purpose: z.enum(["invite_unlock", "animated_invite", "template_purchase"]),
   inviteId: z.string().optional(),
   payerEmail: z.string().email().optional(),
-  itemData: z.record(z.unknown()).optional(),
+  templateId: z.string().optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -38,16 +31,6 @@ export async function POST(request: NextRequest) {
 
   const body = parsed.data;
 
-  if (
-    (body.purpose === "animated_invite" || body.purpose === "invite_unlock") &&
-    !body.inviteId
-  ) {
-    return NextResponse.json(
-      { error: "inviteId is required for invite payments" },
-      { status: 400 },
-    );
-  }
-
   if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
     return NextResponse.json(
       { error: "Razorpay is not configured" },
@@ -56,24 +39,29 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const priced = await priceOrder(session.user.id, body);
+    if (!priced.ok) {
+      return NextResponse.json({ error: priced.error }, { status: priced.status });
+    }
+
     const razorpay = getRazorpay();
     const order = await razorpay.orders.create({
-      amount: body.amount,
-      currency: body.currency.toUpperCase(),
+      amount: priced.amount,
+      currency: CURRENCY,
       receipt: `order_${Date.now()}`,
     });
 
     await createPayment({
       userId: session.user.id,
-      amount: body.amount,
-      currency: body.currency,
+      amount: priced.amount,
+      currency: CURRENCY,
       paymentMethod: "razorpay",
       razorpayOrderId: order.id,
       status: "pending",
       purpose: body.purpose,
-      inviteId: body.inviteId,
+      inviteId: priced.inviteId,
       payerEmail: body.payerEmail ?? session.user.email,
-      itemData: body.itemData,
+      itemData: priced.itemData,
     });
 
     return NextResponse.json({

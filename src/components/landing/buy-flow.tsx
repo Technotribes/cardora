@@ -9,22 +9,13 @@ import { Button } from "@/components/ui/button";
 import { authClient } from "@/server/better-auth/client";
 import { useCreateRazorpayOrder, useVerifyPayment, useRazorpayCheckout } from "@/hooks/use-payment";
 import { type Template } from "@/lib/template-data";
+import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 
 /* ================================================================== */
 /*  Buy Flow States                                                   */
 /* ================================================================== */
 
 type FlowStep = "checkout" | "processing" | "success" | "error";
-
-/* ================================================================== */
-/*  Helpers                                                           */
-/* ================================================================== */
-
-/** Parse "C$29.99" → 2999 (cents) */
-function parsePriceToCents(price: string): number {
-  const num = parseFloat(price.replace(/[^0-9.]/g, ""));
-  return Math.round(num * 100);
-}
 
 /* ================================================================== */
 /*  Session check hook                                                */
@@ -153,12 +144,14 @@ function BuyFlowModal({ template, onClose }: { template: Template; onClose: () =
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const dashboardHref = getAnimatedTemplate(template.id)
+    ? `/dashboard/animated-invite?template=${template.id}`
+    : "/dashboard";
+
   const session = useSession();
   const createOrder = useCreateRazorpayOrder();
   const verifyPayment = useVerifyPayment();
   const { openCheckout } = useRazorpayCheckout();
-
-  const amountInCents = parsePriceToCents(template.price);
 
   const handlePurchase = useCallback(async () => {
     setLoading(true);
@@ -167,15 +160,8 @@ function BuyFlowModal({ template, onClose }: { template: Template; onClose: () =
     try {
       // 1. Create Razorpay order
       const order = await createOrder.mutateAsync({
-        amount: amountInCents,
-        currency: "CAD",
         purpose: "template_purchase",
-        itemData: {
-          templateId: template.id,
-          templateName: template.name,
-          templateCategory: template.category,
-          templatePrice: template.price,
-        },
+        templateId: template.id,
       });
 
       // 2. Open Razorpay checkout
@@ -210,7 +196,7 @@ function BuyFlowModal({ template, onClose }: { template: Template; onClose: () =
       setStep("error");
       setLoading(false);
     }
-  }, [amountInCents, createOrder, openCheckout, verifyPayment, session, template.name]);
+  }, [createOrder, openCheckout, verifyPayment, session, template.id, template.name]);
 
   return (
     <motion.div
@@ -343,7 +329,7 @@ function BuyFlowModal({ template, onClose }: { template: Template; onClose: () =
               </motion.p>
 
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="mt-6 flex gap-3">
-                <Link href="/dashboard">
+                <Link href={dashboardHref}>
                   <Button className="gap-2 bg-gradient-to-r from-[#D4AF37] to-[#C6A85A] text-white hover:from-[#C09A2F] hover:to-[#B89848]">
                     Go to Dashboard
                   </Button>

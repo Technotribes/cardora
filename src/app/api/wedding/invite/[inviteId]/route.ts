@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getApiSession } from "@/server/auth-helpers";
 import { getInviteById, updateInvite, deleteInvite } from "@/server/db/queries/wedding";
+import { redeemTemplatePurchase } from "@/server/db/queries/payment";
+import { getTemplateChangeLimit } from "@/server/payments";
+import { formatCurrency } from "@/lib/pricing";
 import { updateWeddingInviteSchema } from "@/lib/validators";
 
 export async function GET(
@@ -42,12 +45,30 @@ export async function PUT(
     );
   }
 
+  const current = await getInviteById(inviteId, session.user.id);
+  if (!current) {
+    return NextResponse.json({ error: "Invite not found" }, { status: 404 });
+  }
+
+  const limit = await getTemplateChangeLimit(current, parsed.data.templateId);
+  if (limit) {
+    return NextResponse.json(
+      {
+        error: `This template costs ${formatCurrency(limit.required)}, but this invitation was activated for ${formatCurrency(limit.covered)}. Create a new invitation to use it.`,
+      },
+      { status: 402 },
+    );
+  }
+
   const invite = await updateInvite(inviteId, session.user.id, parsed.data);
   if (!invite) {
     return NextResponse.json({ error: "Invite not found" }, { status: 404 });
   }
 
-  return NextResponse.json(invite);
+  const activated = invite.isPaid
+    ? null
+    : await redeemTemplatePurchase(session.user.id, invite.id, invite.templateId);
+  return NextResponse.json(activated ?? invite);
 }
 
 export async function DELETE(

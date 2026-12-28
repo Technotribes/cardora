@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import {
 } from "@/hooks/use-payment";
 import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 import {
-  getUnitPrice,
+  getAnimatedInvitePrice,
   formatCurrency,
   getCurrencyForCountry,
 } from "@/lib/pricing";
@@ -79,14 +79,11 @@ function InviteListView({
 
   const country = (profile?.country as CountryCode) ?? "CA";
   const currency = getCurrencyForCountry(country);
-  const unitPrice = getUnitPrice(country, "animated_invite");
 
   function handleActivate(inviteId: string) {
     setActivatingId(inviteId);
     createOrder.mutate(
       {
-        amount: unitPrice,
-        currency,
         purpose: "animated_invite",
         inviteId,
       },
@@ -236,7 +233,10 @@ function InviteListView({
                       ) : (
                         <CreditCard className="mr-1 h-3 w-3" />
                       )}
-                      {formatCurrency(unitPrice, currency)}
+                      {formatCurrency(
+                        getAnimatedInvitePrice(country, invite.templateId),
+                        currency,
+                      )}
                     </Button>
                   )}
                   <Button
@@ -296,6 +296,15 @@ function InviteListView({
 export default function AnimatedInvitePage() {
   const [view, setView] = useState<"list" | "create" | "edit">("list");
   const [editingInviteId, setEditingInviteId] = useState<string | null>(null);
+  const [startingTemplateId, setStartingTemplateId] = useState<string>();
+
+  useEffect(() => {
+    const templateId = new URLSearchParams(window.location.search).get("template");
+    if (!templateId || !getAnimatedTemplate(templateId)) return;
+    setStartingTemplateId(templateId);
+    setView("create");
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   function handleSelectInvite(inviteId: string) {
     setEditingInviteId(inviteId);
@@ -335,6 +344,7 @@ export default function AnimatedInvitePage() {
           </Button>
           <AnimatedInviteEditor
             inviteId={editingInviteId ?? undefined}
+            initialTemplateId={startingTemplateId}
             onSaved={() => setView("list")}
           />
         </div>
