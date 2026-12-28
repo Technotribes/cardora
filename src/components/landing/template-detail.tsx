@@ -10,12 +10,14 @@ import { APP_NAME } from "@/lib/constants";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Footer } from "@/components/landing/footer";
 import { BuyButton } from "@/components/landing/buy-flow";
+import { CoverThumbnail } from "@/components/animated-invite/jardin-eternel/cover-thumbnail";
 
 /* ================================================================== */
 /*  Template preview (reused visual from showcase)                    */
 /* ================================================================== */
 
 function LargePreview({ template: t }: { template: Template }) {
+  if (t.id === "jardin-eternel") return <CoverThumbnail />;
   if (t.style === "wedding") {
     // ── AZURE VOWS - open beach landscape, no arch ──
     if (t.id === "azure-vows") {
@@ -522,7 +524,7 @@ export function TemplateDetailContent({ template }: { template: Template }) {
 
             {/* CTA buttons */}
             <div className="mt-8 flex flex-wrap gap-3">
-              {["the-maharani", "azure-vows", "whispered-vows", "noir-atelier", "maison-blanche", "lumiere-insights", "auric-touch", "obsidian-cipher", "chateau-du-nord", "the-cosmopolitan"].includes(template.id) ? (
+              {["the-maharani", "azure-vows", "whispered-vows", "jardin-eternel", "noir-atelier", "maison-blanche", "lumiere-insights", "auric-touch", "obsidian-cipher", "chateau-du-nord", "the-cosmopolitan"].includes(template.id) ? (
                 <Link href={`/templates/${template.id}/preview`}>
                   <Button
                     size="lg"
@@ -662,7 +664,7 @@ export function TemplateDetailContent({ template }: { template: Template }) {
             Get started with {template.name} today.
           </p>
           <div className="mt-8 flex justify-center gap-3">
-            {["the-maharani", "azure-vows", "whispered-vows", "noir-atelier", "maison-blanche", "lumiere-insights", "auric-touch", "obsidian-cipher", "chateau-du-nord", "the-cosmopolitan"].includes(template.id) ? (
+            {["the-maharani", "azure-vows", "whispered-vows", "jardin-eternel", "noir-atelier", "maison-blanche", "lumiere-insights", "auric-touch", "obsidian-cipher", "chateau-du-nord", "the-cosmopolitan"].includes(template.id) ? (
               <Link href={`/templates/${template.id}/preview`}>
                 <Button
                   size="lg"
