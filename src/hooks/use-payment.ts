@@ -87,12 +87,10 @@ export function useReceivedPayments(opts?: { limit?: number; offset?: number }) 
 export function useCreateRazorpayOrder() {
   return useMutation({
     mutationFn: (data: {
-      amount: number;
-      currency: string;
-      purpose: string;
+      purpose: "animated_invite" | "template_purchase";
       inviteId?: string;
+      templateId?: string;
       payerEmail?: string;
-      itemData?: Record<string, unknown>;
     }) =>
       apiClient<CreateOrderResponse>("/api/payment/create-order", {
         method: "POST",

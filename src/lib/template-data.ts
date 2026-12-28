@@ -59,6 +59,18 @@ export const TEMPLATES: Template[] = [
     features: ["Vintage paper textures", "Scrapbook-style layout", "Mobile-friendly", "Easy customization", "Share via QR & link"],
   },
   {
+    id: "jardin-eternel",
+    name: "Jardin Éternel",
+    category: "Wedding Invitations",
+    price: "C$29",
+    description: "Botanical garden gates open onto draped linen, wildflowers and your names - with a blossom to scratch for the date.",
+    tags: ["Wedding", "Animated", "Garden"],
+    colors: { bg: "from-[#354A40] to-[#2C3F36]", accent: "#C9B68D", text: "#F6F1E8" },
+    style: "wedding",
+    includes: ["Animated opening", "Scratch-to-reveal date", "Live countdown", "Event timeline", "RSVP form", "Venue directions", "Guest information"],
+    features: ["Opening garden gates", "Mobile-friendly design", "Editable wording", "Share via link"],
+  },
+  {
     id: "noir-atelier",
     name: "Noir Atelier",
     category: "Business Cards",
@@ -169,6 +181,10 @@ export const TEMPLATES: Template[] = [
     features: ["Multi-country ready", "Stripe-powered payments", "Global sharing", "Mobile-optimized"],
   },
 ];
+
+export function getStorePriceInCents(template: Template) {
+  return Math.round(parseFloat(template.price.replace(/[^0-9.]/g, "")) * 100);
+}
 
 export function getTemplateById(id: string): Template | undefined {
   return TEMPLATES.find((t) => t.id === id);

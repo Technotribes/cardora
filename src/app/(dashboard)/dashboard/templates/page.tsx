@@ -1,6 +1,7 @@
 import { getSession } from "@/server/better-auth/server";
 import { getPurchasedTemplates } from "@/server/db/queries/payment";
 import { getTemplateById } from "@/lib/template-data";
+import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 import { pageTitle } from "@/lib/platform";
 import Link from "next/link";
 import {
@@ -128,7 +129,14 @@ export default async function TemplatesPage() {
                       </Button>
                     </Link>
                   )}
-                  <Link href="/dashboard/card" className="flex-1">
+                  <Link
+                    href={
+                      getAnimatedTemplate(item.templateId)
+                        ? `/dashboard/animated-invite${item.payment.inviteId ? "" : `?template=${item.templateId}`}`
+                        : "/dashboard/card"
+                    }
+                    className="flex-1"
+                  >
                     <Button size="sm" className="w-full gap-1.5 bg-[#1A1A1A] text-white hover:bg-[#2A2A2A] dark:bg-white dark:text-[#1A1A1A] dark:hover:bg-white/90">
                       <Sparkles className="h-3.5 w-3.5" />
                       Customize

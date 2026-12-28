@@ -8,6 +8,8 @@ export interface AnimatedTemplate {
   preview: string;
   features: string[];
   religion?: TemplateReligion;
+  showsOnlySampleUntilPaid?: boolean;
+  priceInCents?: number;
 }
 
 export const animatedTemplates: AnimatedTemplate[] = [
@@ -243,6 +245,16 @@ export const animatedTemplates: AnimatedTemplate[] = [
     preview: "🎊",
     features: ["phulkari patterns", "bangles border", "truck art"],
     religion: "sikh",
+  },
+  {
+    id: "jardin-eternel",
+    name: "Jardin Éternel",
+    description: "Botanical garden gates open onto draped linen and a scratch-to-reveal date",
+    category: "Elegant",
+    preview: "🌿",
+    features: ["opening garden gates", "scratch-to-reveal date", "live countdown"],
+    showsOnlySampleUntilPaid: true,
+    priceInCents: 2900,
   },
 ];
 

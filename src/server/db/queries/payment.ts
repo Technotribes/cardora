@@ -1,5 +1,5 @@
 import "server-only";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, isNull, max, sql } from "drizzle-orm";
 import { db } from "@/server/db";
 import { payment } from "@/server/db/schema/payment";
 import { weddingInvite } from "@/server/db/schema/wedding";
@@ -133,12 +133,74 @@ export async function getPurchasedTemplates(userId: string) {
 /**
  * Unlock a specific invite by setting isPaid = true on the weddingInvite row.
  */
-export async function unlockInviteById(inviteId: string, userId: string) {
+export async function unlockInviteById(
+  inviteId: string,
+  userId: string,
+  templateId?: string,
+) {
   const result = await db
     .update(weddingInvite)
-    .set({ isPaid: true, updatedAt: new Date() })
+    .set({
+      isPaid: true,
+      updatedAt: new Date(),
+      ...(templateId ? { templateId } : {}),
+    })
     .where(and(eq(weddingInvite.id, inviteId), eq(weddingInvite.userId, userId)))
     .returning();
 
   return result[0] ?? null;
+}
+
+export async function getInvitePaidAmount(inviteId: string) {
+  const results = await db
+    .select({ amount: max(payment.amount) })
+    .from(payment)
+    .where(and(eq(payment.inviteId, inviteId), eq(payment.status, "completed")));
+
+  return results[0]?.amount ?? null;
+}
+
+export async function redeemTemplatePurchase(
+  userId: string,
+  inviteId: string,
+  templateId: string,
+) {
+  return db.transaction(async (tx) => {
+    const [purchase] = await tx
+      .select({ id: payment.id })
+      .from(payment)
+      .where(
+        and(
+          eq(payment.userId, userId),
+          eq(payment.purpose, "template_purchase"),
+          eq(payment.status, "completed"),
+          isNull(payment.inviteId),
+          sql`${payment.itemData}->>'templateId' = ${templateId}`,
+        ),
+      )
+      .orderBy(payment.createdAt)
+      .limit(1)
+      .for("update", { skipLocked: true });
+    if (!purchase) return null;
+
+    const [invite] = await tx
+      .update(weddingInvite)
+      .set({ isPaid: true, updatedAt: new Date() })
+      .where(
+        and(
+          eq(weddingInvite.id, inviteId),
+          eq(weddingInvite.userId, userId),
+          eq(weddingInvite.templateId, templateId),
+          eq(weddingInvite.isPaid, false),
+        ),
+      )
+      .returning();
+    if (!invite) return null;
+
+    await tx
+      .update(payment)
+      .set({ inviteId, updatedAt: new Date() })
+      .where(eq(payment.id, purchase.id));
+    return invite;
+  });
 }

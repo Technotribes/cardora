@@ -26,6 +26,7 @@ import { ImageUpload } from "@/components/shared/image-upload";
 import { MusicUpload } from "@/components/shared/music-upload";
 import { useInvite, useCreateInvite, useUpdateInvite } from "@/hooks/use-wedding";
 import { toast } from "sonner";
+import { ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Eye, X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
@@ -43,6 +44,7 @@ interface ThingsToKnowRow {
 }
 
 interface AnimatedInviteEditorProps {
+  initialTemplateId?: string;
   inviteId?: string;
   onSaved?: () => void;
 }
@@ -194,7 +196,7 @@ function TemplatePreviewOverlay({
   );
 }
 
-export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditorProps) {
+export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: AnimatedInviteEditorProps) {
   const { data: existingInvite, isLoading } = useInvite(inviteId ?? "");
   const createInvite = useCreateInvite();
   const updateInviteMutation = useUpdateInvite(inviteId ?? "");
@@ -202,7 +204,7 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
   const isEditing = !!inviteId;
 
   const [previewTemplateId, setPreviewTemplateId] = useState<string | null>(null);
-  const [selectedTemplateId, setSelectedTemplateId] = useState("motion-video");
+  const [selectedTemplateId, setSelectedTemplateId] = useState(initialTemplateId ?? "motion-video");
   const [category, setCategory] = useState("All");
   const [slug, setSlug] = useState("");
   const [groomName, setGroomName] = useState("");
@@ -228,6 +230,9 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
   // Extra data fields
   const [hashtag, setHashtag] = useState("");
   const [thingsToKnow, setThingsToKnow] = useState<ThingsToKnowRow[]>([]);
+  const [invitationHeading, setInvitationHeading] = useState("");
+  const [invitationLine, setInvitationLine] = useState("");
+  const [closingMessage, setClosingMessage] = useState("");
 
   useEffect(() => {
     if (existingInvite && isEditing) {
@@ -253,6 +258,9 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
       const extra = existingInvite.extraData;
       if (extra) {
         setHashtag((extra.hashtag as string) ?? "");
+        setInvitationHeading((extra.invitationHeading as string) ?? "");
+        setInvitationLine((extra.invitationLine as string) ?? "");
+        setClosingMessage((extra.closingMessage as string) ?? "");
         const ttk = extra.thingsToKnow as ThingsToKnowRow[] | undefined;
         if (ttk && Array.isArray(ttk)) {
           setThingsToKnow(ttk);
@@ -266,6 +274,7 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
   const showCinematicFields =
     templateCategory === "cinematic" || templateCategory === "interactive";
   const showExtraDataFields = showMultiEventFields;
+  const showKeepsakeFields = selectedTemplateId === "jardin-eternel";
 
   const filtered = filterTemplates(category);
 
@@ -312,6 +321,10 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
 
     const extraData: Record<string, unknown> = {};
     if (hashtag) extraData.hashtag = hashtag;
+    if (invitationHeading.trim())
+      extraData.invitationHeading = invitationHeading.trim();
+    if (invitationLine.trim()) extraData.invitationLine = invitationLine.trim();
+    if (closingMessage.trim()) extraData.closingMessage = closingMessage.trim();
     const filteredThingsToKnow = thingsToKnow.filter(
       (t) => t.label.trim() || t.detail.trim(),
     );
@@ -348,7 +361,11 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
         toast.success("Invite created!");
       }
       onSaved?.();
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 402) {
+        toast.error(error.message);
+        return;
+      }
       toast.error(isEditing ? "Failed to update invite" : "Failed to create invite");
     }
   }
@@ -613,6 +630,54 @@ export function AnimatedInviteEditor({ inviteId, onSaved }: AnimatedInviteEditor
                 onChange={(e) => setCoupleMessage(e.target.value)}
                 placeholder="A personal message to your guests..."
                 rows={3}
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {showKeepsakeFields && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Invitation Wording</CardTitle>
+            <CardDescription>
+              Optional wording. Leave a field empty to use the standard text.
+              Label your Things to Know items Dress Code, Transportation,
+              Accommodation or Gifts to give each its own icon.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="invitation-heading">Opening Line</Label>
+              <Textarea
+                id="invitation-heading"
+                value={invitationHeading}
+                onChange={(e) => setInvitationHeading(e.target.value)}
+                placeholder="Together with their families"
+                maxLength={120}
+                rows={2}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="invitation-line">Invitation Sentence</Label>
+              <Textarea
+                id="invitation-line"
+                value={invitationLine}
+                onChange={(e) => setInvitationLine(e.target.value)}
+                placeholder="request the pleasure of your company as they celebrate their marriage"
+                maxLength={240}
+                rows={2}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="closing-message">Thank-you Message</Label>
+              <Textarea
+                id="closing-message"
+                value={closingMessage}
+                onChange={(e) => setClosingMessage(e.target.value)}
+                placeholder="Thank you for being part of our story."
+                maxLength={400}
+                rows={2}
               />
             </div>
           </CardContent>
