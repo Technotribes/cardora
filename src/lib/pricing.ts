@@ -1,4 +1,5 @@
 import { type CountryCode } from "./constants";
+import { getAnimatedTemplate } from "./templates/animated-templates";
 
 export function formatCurrency(
   amountInSmallestUnit: number,
@@ -22,6 +23,16 @@ export function getUnitPrice(
   };
 
   return prices[type] ?? 0;
+}
+
+export function getAnimatedInvitePrice(
+  country: CountryCode,
+  templateId: string,
+): number {
+  return (
+    getAnimatedTemplate(templateId)?.priceInCents ??
+    getUnitPrice(country, "animated_invite")
+  );
 }
 
 export function getCurrencyForCountry(_country: CountryCode): string {
