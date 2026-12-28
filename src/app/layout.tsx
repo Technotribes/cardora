@@ -27,7 +27,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={platform.locale} className={`${geist.variable} ${fontVariables}`} suppressHydrationWarning>
+    <html lang={platform.locale} data-scroll-behavior="smooth" className={`${geist.variable} ${fontVariables}`} suppressHydrationWarning>
       <head>
         <Script
           async
