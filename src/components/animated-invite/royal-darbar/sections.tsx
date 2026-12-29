@@ -20,14 +20,12 @@ import type { Celebration, DarbarContent } from "./invite-content";
 import {
   FrameCorner,
   LotusDivider,
-  Miniature,
   PlaqueCap,
   StandingLamp,
   Tassel,
   VenueMap,
-  type MiniatureScene,
 } from "./ornaments";
-import { CelebrationLandscape, PalaceFacade, SunsetPalace } from "./palace-scenes";
+import { PalacePhoto, photoSource } from "./palace-photo";
 import { TurbanPortrait, VeilPortrait } from "./royal-portrait";
 import styles from "./royal-darbar.module.css";
 
@@ -39,10 +37,10 @@ const NOTE_ICONS: Record<GuestNoteKind, LucideIcon> = {
   other: ScrollText,
 };
 
-const SAMPLE_SCENES: { scene: MiniatureScene; label: string }[] = [
-  { scene: "balcony", label: "Illustration of a palace balcony at night" },
-  { scene: "courtyard", label: "Illustration of a palace courtyard" },
-  { scene: "garden", label: "Illustration of a garden pavilion" },
+const SAMPLE_SCENES = [
+  { name: "gallery-balcony", label: "A carved palace balcony wrapped in flowers" },
+  { name: "gallery-pool", label: "The palace reflected in its long pool" },
+  { name: "gallery-door", label: "Brass handles on the carved palace doors" },
 ];
 
 function Reveal({ children, className }: { children: ReactNode; className?: string }) {
@@ -83,7 +81,13 @@ export function Hero({ content }: { content: DarbarContent }) {
     <section className={styles.hero}>
       <div className={styles.bloom} data-bloom aria-hidden="true" />
       <div className={styles.heroScene} data-hero-scene>
-        <SunsetPalace className={styles.heroArt} />
+        <PalacePhoto
+          name="palace"
+          portraitName="palace-portrait"
+          width={2800}
+          height={1000}
+          className={styles.heroArt}
+        />
       </div>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow} data-hero-line>{content.heading}</p>
@@ -106,15 +110,15 @@ export function Hero({ content }: { content: DarbarContent }) {
 export function PalaceWelcome({ content }: { content: DarbarContent }) {
   return (
     <section className={styles.welcome}>
-      <div className={styles.facade}>
+      <div className={styles.lattice} aria-hidden="true">
         <motion.div
           data-reveal
-          initial={{ scale: 1.08 }}
+          initial={{ scale: 1.14 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 2.4, ease: "easeOut" }}
+          transition={{ duration: 3.2, ease: "easeOut" }}
         >
-          <PalaceFacade className={styles.facadeArt} />
+          <PalacePhoto name="stone-lattice" width={2000} height={715} className={styles.latticeArt} isLazy />
         </motion.div>
       </div>
       <h2 className={styles.titlePlaque}>
@@ -272,19 +276,17 @@ export function StoryBanner({ story }: { story: string | null }) {
 }
 
 export function PalaceGallery({ content, isDemo }: { content: DarbarContent; isDemo: boolean }) {
-  const photographs: GalleryItem[] = content.gallery.map((source, index) => ({
-    id: `${index}-${source}`,
+  const photographs = content.gallery.map((source, index) => ({
+    source,
     label: `Photograph ${index + 1} of ${content.partnerOne} and ${content.partnerTwo}`,
-    picture: (
-      <Image src={source} alt="" fill unoptimized sizes="(min-width: 768px) 360px, 74vw" />
-    ),
   }));
-  const illustrations: GalleryItem[] = SAMPLE_SCENES.map(({ scene, label }) => ({
-    id: scene,
+  const samples = SAMPLE_SCENES.map(({ name, label }) => ({ source: photoSource(name), label }));
+  const pictures = photographs.length > 0 ? photographs : isDemo ? samples : [];
+  const items: GalleryItem[] = pictures.map(({ source, label }, index) => ({
+    id: `${index}-${source}`,
     label,
-    picture: <Miniature scene={scene} />,
+    picture: <Image src={source} alt="" fill unoptimized sizes="(min-width: 768px) 360px, 74vw" />,
   }));
-  const items = photographs.length > 0 ? photographs : isDemo ? illustrations : [];
   if (items.length === 0) return null;
   return (
     <section className={`${styles.section} ${styles.sandstone}`}>
@@ -398,7 +400,7 @@ export function RoyalFarewell({ content, onReplay }: { content: DarbarContent; o
           </button>
         )}
       </Reveal>
-      <CelebrationLandscape className={styles.landscape} />
+      <PalacePhoto name="palace-dusk" width={2000} height={900} className={styles.landscape} isBackground />
     </section>
   );
 }

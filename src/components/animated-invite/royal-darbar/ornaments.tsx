@@ -1,5 +1,4 @@
-import { openingPath, range, round } from "./geometry";
-import { ArchedWindow, Cypress, Dome, Jharokha, Palm, Pavilion, type StoneTone } from "./architecture";
+import { range, round } from "./geometry";
 
 export function LotusDivider({ className }: { className?: string }) {
   return (
@@ -104,6 +103,16 @@ export function InitialsSeal({ initials, className }: { initials: [string, strin
   );
 }
 
+function Cypress({ x, y, height, colour }: { x: number; y: number; height: number; colour: string }) {
+  const half = height * 0.13;
+  return (
+    <path
+      d={`M${x} ${round(y - height)}C${round(x + half)} ${round(y - height * 0.7)} ${round(x + half * 1.5)} ${round(y - height * 0.26)} ${round(x + half * 0.5)} ${y}H${round(x - half * 0.5)}C${round(x - half * 1.5)} ${round(y - height * 0.26)} ${round(x - half)} ${round(y - height * 0.7)} ${x} ${round(y - height)}Z`}
+      fill={colour}
+    />
+  );
+}
+
 export function VenueMap({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -139,99 +148,6 @@ export function VenueMap({ className }: { className?: string }) {
         <path d="M0-19L5 0L0 19L-5 0Z" fill="#6d1f2a" stroke="none" />
         <path d="M-19 0L0-5L19 0L0 5Z" fill="#b58a45" stroke="none" />
       </g>
-    </svg>
-  );
-}
-
-export type MiniatureScene = "courtyard" | "balcony" | "garden";
-
-const MINIATURES: Record<MiniatureScene, { sky: string; ground: string; sun: string; tone: StoneTone }> = {
-  courtyard: {
-    sky: "#f0c08f",
-    ground: "#b65d3c",
-    sun: "#fbe3b2",
-    tone: { light: "#f6e6c6", mid: "#e3c794", shade: "#b18a58", dome: "#f0dcb4", trim: "#b58a45", glass: "#6d1f2a" },
-  },
-  balcony: {
-    sky: "#2b4a7c",
-    ground: "#1f3a5f",
-    sun: "#f7ecd0",
-    tone: { light: "#e9d3b0", mid: "#cfae82", shade: "#8d6a4a", dome: "#dcc09a", trim: "#d9b877", glass: "#f4c87a" },
-  },
-  garden: {
-    sky: "#efe0c4",
-    ground: "#7d8f63",
-    sun: "#e8a078",
-    tone: { light: "#dca688", mid: "#c78364", shade: "#8f4a38", dome: "#d3937a", trim: "#e3c07c", glass: "#172d62" },
-  },
-};
-
-export function Miniature({ scene, className }: { scene: MiniatureScene; className?: string }) {
-  const { sky, ground, sun, tone } = MINIATURES[scene];
-  return (
-    <svg className={className} viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <rect width="300" height="400" fill={sky} />
-      <circle cx={scene === "balcony" ? 222 : 150} cy={scene === "balcony" ? 78 : 118} r={scene === "balcony" ? 24 : 62} fill={sun} />
-      {scene === "balcony" && (
-        <g fill="#f7ecd0">
-          {range(14).map((index) => (
-            <circle key={index} cx={18 + ((index * 67) % 268)} cy={22 + ((index * 43) % 118)} r={index % 3 === 0 ? 2 : 1.2} />
-          ))}
-        </g>
-      )}
-      <rect y="300" width="300" height="100" fill={ground} />
-      {scene === "courtyard" && (
-        <g>
-          <Cypress x={36} y={318} height={150} colour="#4d6a56" />
-          <Cypress x={264} y={318} height={150} colour="#4d6a56" />
-          <Pavilion x={84} y={178} width={42} tone={tone} />
-          <Pavilion x={216} y={178} width={42} tone={tone} />
-          <Dome x={150} y={176} halfWidth={42} height={66} tone={tone} />
-          <rect x="60" y="176" width="180" height="130" fill={tone.light} />
-          <rect x="60" y="176" width="180" height="7" fill={tone.trim} />
-          <ArchedWindow x={88} y={212} width={28} height={94} tone={tone} foils={3} />
-          <ArchedWindow x={212} y={212} width={28} height={94} tone={tone} foils={3} />
-          <path d={openingPath({ centre: 150, top: 200, bottom: 306, halfWidth: 34, rise: 48, foils: 4 })} fill={tone.glass} stroke={tone.trim} strokeWidth="3" />
-          <path d="M128 306H172L206 400H94Z" fill="#8fb0b8" stroke={tone.light} strokeWidth="4" />
-          <path d="M136 326h22M130 346h34M124 368h26M150 386h34" stroke="#f7f0e5" strokeWidth="2" strokeLinecap="round" />
-        </g>
-      )}
-      {scene === "balcony" && (
-        <g>
-          <path d="M0 400V214H46V196H92V214H300V400Z" fill="#17305a" />
-          <path d="M46 198q23-40 46 0ZM206 214q20-34 40 0Z" fill="#17305a" />
-          <rect x="70" y="176" width="160" height="224" fill={tone.mid} />
-          <Jharokha x={150} y={212} width={118} tone={tone} />
-        </g>
-      )}
-      {scene === "garden" && (
-        <g>
-          <Palm x={52} y={332} height={190} colour="#4d6a56" />
-          <Palm x={252} y={332} height={168} colour="#4d6a56" />
-          <Pavilion x={150} y={322} width={150} tone={tone} />
-          <rect x="66" y="320" width="168" height="12" fill={tone.shade} />
-          {range(9).map((index) => {
-            const x = 18 + index * 33;
-            const y = 352 + ((index * 13) % 24);
-            return (
-              <g key={index}>
-                <path d={`M${x} ${y}v40`} stroke="#4d6a56" strokeWidth="2" />
-                {range(5).map((petal) => (
-                  <ellipse
-                    key={petal}
-                    cx={x}
-                    cy={round(y - 6)}
-                    rx="3.6"
-                    ry="6.4"
-                    transform={`rotate(${petal * 72} ${x} ${y})`}
-                    fill={index % 2 ? "#6d1f2a" : "#f0c46c"}
-                  />
-                ))}
-              </g>
-            );
-          })}
-        </g>
-      )}
     </svg>
   );
 }

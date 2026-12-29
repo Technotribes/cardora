@@ -19,7 +19,7 @@ function archPoints(halfWidth: number, rise: number, foils: number): Point[] {
   });
 }
 
-export function foiledArch(
+function foiledArch(
   centre: number,
   springY: number,
   halfWidth: number,
@@ -40,7 +40,7 @@ export function foiledArch(
     .join("");
 }
 
-export function pointedArch(
+function pointedArch(
   centre: number,
   springY: number,
   halfWidth: number,
@@ -68,22 +68,6 @@ export function openingPath({ centre, top, bottom, halfWidth, rise, foils = 0 }:
       ? foiledArch(centre, springY, halfWidth, rise, foils)
       : pointedArch(centre, springY, halfWidth, rise);
   return `M${round(centre - halfWidth)} ${round(bottom)}${arch}L${round(centre + halfWidth)} ${round(bottom)}Z`;
-}
-
-export function domePath(centre: number, baseY: number, halfWidth: number, height: number) {
-  const x = (factor: number) => round(centre + halfWidth * factor);
-  const y = (factor: number) => round(baseY - height * factor);
-  return `M${x(-0.84)} ${y(0)}C${x(-1.24)} ${y(0.3)} ${x(-0.92)} ${y(0.68)} ${x(-0.3)} ${y(0.84)}Q${x(-0.06)} ${y(0.91)} ${x(0)} ${y(1)}Q${x(0.06)} ${y(0.91)} ${x(0.3)} ${y(0.84)}C${x(0.92)} ${y(0.68)} ${x(1.24)} ${y(0.3)} ${x(0.84)} ${y(0)}Z`;
-}
-
-export function battlementPath(from: number, to: number, baseY: number, height: number, step: number) {
-  const count = Math.round((to - from) / step);
-  const width = (to - from) / count;
-  const teeth = Array.from({ length: count }, (_, index) => {
-    const x = from + index * width;
-    return `L${round(x + width * 0.12)} ${round(baseY - height * 0.5)}Q${round(x + width * 0.16)} ${round(baseY - height * 0.86)} ${round(x + width * 0.5)} ${round(baseY - height)}Q${round(x + width * 0.84)} ${round(baseY - height * 0.86)} ${round(x + width * 0.88)} ${round(baseY - height * 0.5)}L${round(x + width)} ${round(baseY - height * 0.3)}`;
-  }).join("");
-  return `M${from} ${baseY}L${from} ${round(baseY - height * 0.3)}${teeth}L${to} ${baseY}Z`;
 }
 
 export function range(count: number) {
