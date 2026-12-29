@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail, withAdminAccess } from "@/server/admin";
 import { getApiSession } from "@/server/auth-helpers";
 import {
   getCurrentUserInvite,
@@ -12,7 +13,9 @@ export async function GET(request: NextRequest) {
   }
 
   const invite = await getCurrentUserInvite(session.user.id);
-  return NextResponse.json(invite);
+  return NextResponse.json(
+    invite && withAdminAccess(invite, isAdminEmail(session.user.email)),
+  );
 }
 
 export async function DELETE(request: NextRequest) {

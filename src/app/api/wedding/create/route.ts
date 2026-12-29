@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail, withAdminAccess } from "@/server/admin";
 import { getApiSession } from "@/server/auth-helpers";
 import { redeemTemplatePurchase } from "@/server/db/queries/payment";
 import { createInvite } from "@/server/db/queries/wedding";
@@ -22,6 +23,9 @@ export async function POST(request: NextRequest) {
 
   try {
     const invite = await createInvite(session.user.id, parsed.data);
+    if (isAdminEmail(session.user.email)) {
+      return NextResponse.json(withAdminAccess(invite, true));
+    }
     const activated = await redeemTemplatePurchase(
       session.user.id,
       invite.id,

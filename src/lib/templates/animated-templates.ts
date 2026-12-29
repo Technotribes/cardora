@@ -265,6 +265,37 @@ export const animatedTemplates: AnimatedTemplate[] = [
     features: ["opening palace doors", "event plaques", "photo gallery"],
     showsOnlySampleUntilPaid: true,
   },
+  {
+    id: "the-maharani",
+    name: "The Maharani",
+    description: "A wax-sealed envelope opens onto a floral arch, drifting petals and golden palace celebrations",
+    category: "Premium",
+    preview: "👑",
+    features: ["opening envelope", "live countdown", "photo gallery"],
+    showsOnlySampleUntilPaid: true,
+    priceInCents: 2999,
+  },
+  {
+    id: "azure-vows",
+    name: "Azure Vows",
+    description: "A dreamy seaside celebration with soft waves, a story in steps and an event schedule",
+    category: "Elegant",
+    preview: "🌊",
+    features: ["ocean waves", "step-by-step story", "photo gallery"],
+    religion: "christian",
+    showsOnlySampleUntilPaid: true,
+    priceInCents: 1999,
+  },
+  {
+    id: "whispered-vows",
+    name: "Whispered Vows",
+    description: "A vintage love story told through journal pages, sealed event cards and a photo album",
+    category: "Romantic",
+    preview: "📖",
+    features: ["opening book", "journal story", "sealed event cards"],
+    showsOnlySampleUntilPaid: true,
+    priceInCents: 2499,
+  },
 ];
 
 export function getAnimatedTemplate(id: string) {

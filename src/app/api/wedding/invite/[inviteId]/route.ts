@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail, withAdminAccess } from "@/server/admin";
 import { getApiSession } from "@/server/auth-helpers";
 import { getInviteById, updateInvite, deleteInvite } from "@/server/db/queries/wedding";
 import { redeemTemplatePurchase } from "@/server/db/queries/payment";
@@ -22,7 +23,9 @@ export async function GET(
     return NextResponse.json({ error: "Invite not found" }, { status: 404 });
   }
 
-  return NextResponse.json(invite);
+  return NextResponse.json(
+    withAdminAccess(invite, isAdminEmail(session.user.email)),
+  );
 }
 
 export async function PUT(
@@ -50,7 +53,10 @@ export async function PUT(
     return NextResponse.json({ error: "Invite not found" }, { status: 404 });
   }
 
-  const limit = await getTemplateChangeLimit(current, parsed.data.templateId);
+  const isAdmin = isAdminEmail(session.user.email);
+  const limit = isAdmin
+    ? null
+    : await getTemplateChangeLimit(current, parsed.data.templateId);
   if (limit) {
     return NextResponse.json(
       {
@@ -64,6 +70,8 @@ export async function PUT(
   if (!invite) {
     return NextResponse.json({ error: "Invite not found" }, { status: 404 });
   }
+
+  if (isAdmin) return NextResponse.json(withAdminAccess(invite, true));
 
   const activated = invite.isPaid
     ? null

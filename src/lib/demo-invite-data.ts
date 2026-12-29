@@ -191,6 +191,163 @@ function getDarbarSample(): Partial<InviteData> {
   };
 }
 
+const EMPTY_MEDIA = {
+  receptionDate: null,
+  heroImage: null,
+  couplePhoto: null,
+  backgroundImage: null,
+  story: null,
+};
+
+function getMaharaniSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+
+  return {
+    ...EMPTY_MEDIA,
+    groomName: "Aarav",
+    brideName: "Priya",
+    groomFatherName: "Mr. Rajesh",
+    groomMotherName: "Mrs. Sunita Sharma",
+    brideFatherName: "Mr. Vikram",
+    brideMotherName: "Mrs. Meera Patel",
+    weddingDate,
+    weddingTime: "6:00 PM",
+    venue: "The Royal Palace",
+    venueAddress: "Palace Road, Jaipur, Rajasthan",
+    coupleMessage:
+      "From the sound of shehnai to the shower of petals, from the warmth of blessings to the promise of forever - every step of this journey has led us to each other.",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=600&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&h=600&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=600&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=600&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=600&h=600&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600&h=600&fit=crop&q=80",
+    ],
+    events: [
+      { name: "Haldi", date: dayLabel(-3), time: "10:00 AM", venue: "Palace Courtyard", note: "Turmeric blessings for the couple" },
+      { name: "Mehendi", date: dayLabel(-3), time: "4:00 PM", venue: "Garden Pavilion", note: "Intricate henna artistry" },
+      { name: "Sangeet", date: dayLabel(-2), time: "7:00 PM", venue: "Grand Ballroom", note: "A night of music and dance" },
+      { name: "Wedding", date: dayLabel(0), time: "6:00 PM", venue: "The Royal Mandap", note: "Sacred vows under the stars" },
+      { name: "Reception", date: dayLabel(0), time: "9:00 PM", venue: "Palace Grand Hall", note: "A grand celebration of togetherness" },
+    ],
+    extraData: {
+      venueNote:
+        "Nestled in the heart of Jaipur, our celebration unfolds within the majestic walls of a heritage palace - where every arch tells a story.",
+      storyChapters: [
+        { year: "2022", title: "How We Met", text: "A rainy afternoon, a coffee shop on the corner, and a conversation that never ended." },
+        { year: "2024", title: "The Proposal", text: "Under a sky full of stars, he knelt down, and she said yes before he could finish." },
+        { title: "Forever Begins", text: "The day two stories become one." },
+      ],
+      thingsToKnow: [
+        { label: "Attire for Men", detail: "Kurta / Sherwani · Royal tones" },
+        { label: "Attire for Women", detail: "Saree / Lehenga · Pastels or rich tones" },
+        { label: "Travel by Air", detail: "Jaipur International Airport (JAI) - 25 min drive" },
+        { label: "Travel by Road", detail: "5 hours from Delhi" },
+        { label: "Recommended Stay", detail: "The Rosewater Suites - special rates for guests" },
+        { label: "Your Presence is Our Gift", detail: "Your love, laughter, and blessings are the only gifts we need." },
+      ],
+    },
+  };
+}
+
+function getAzureSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+  const date = dayLabel(0);
+
+  return {
+    ...EMPTY_MEDIA,
+    groomName: "James",
+    brideName: "Rose",
+    groomFatherName: null,
+    groomMotherName: null,
+    brideFatherName: null,
+    brideMotherName: null,
+    coupleMessage: null,
+    weddingDate,
+    weddingTime: "4:00 PM",
+    venue: "Sunset Beach",
+    venueAddress: "Malibu, California",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1529636798458-92182e662485?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&h=500&fit=crop&q=80",
+    ],
+    events: [
+      { name: "Ceremony", date, time: "4:00 PM", venue: "Beach Altar", note: "Sacred vows by the ocean" },
+      { name: "Ring Exchange", date, time: "4:30 PM", venue: "Beach Altar", note: "Two rings, one forever" },
+      { name: "Reception", date, time: "6:00 PM", venue: "Oceanview Pavilion", note: "Dinner under the stars" },
+      { name: "Cake & Toast", date, time: "7:30 PM", venue: "Pavilion", note: "A sweet beginning together" },
+    ],
+    extraData: {
+      venueNote: "Golden sand, endless blue, and a sky painted just for us.",
+      storyChapters: [
+        { year: "2022", title: "A Beach Encounter", text: "Bare feet in the sand, a sunset, and a conversation that changed everything." },
+        { year: "2023", title: "The Road Trip", text: "We drove down the coast with no plan - just the ocean and each other." },
+        { year: "2024", title: "He Asked", text: "Under the stars, by the same beach where we first met, he asked forever." },
+        { title: "I Do", text: "We return to the shore where it all began - to say I do." },
+      ],
+      thingsToKnow: [
+        { label: "Beach Formal Attire", detail: "Light linens · Pastels · Comfortable footwear welcome" },
+      ],
+    },
+  };
+}
+
+function getWhisperedSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+
+  return {
+    ...EMPTY_MEDIA,
+    groomName: "Rohan",
+    brideName: "Aisha",
+    groomFatherName: "Mr. Arjun",
+    groomMotherName: "Mrs. Priya Mehta",
+    brideFatherName: "Mr. Sameer",
+    brideMotherName: "Mrs. Kavita Shah",
+    coupleMessage: null,
+    weddingDate,
+    weddingTime: "5:00 PM",
+    venue: "Heritage Garden Estate",
+    venueAddress: "Heritage Lane, Garden District",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&h=500&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=500&h=500&fit=crop&q=80",
+    ],
+    events: [
+      { name: "Engagement", date: dayLabel(-5), time: "11:00 AM", venue: "Garden Terrace", note: "Where it all began, again" },
+      { name: "Haldi", date: dayLabel(-2), time: "10:00 AM", venue: "Courtyard Lawn", note: "Golden blessings under the sun" },
+      { name: "Wedding", date: dayLabel(0), time: "5:00 PM", venue: "Heritage Pavilion", note: "Two hearts, one promise" },
+      { name: "Reception", date: dayLabel(0), time: "8:00 PM", venue: "Grand Ballroom", note: "A night to remember forever" },
+    ],
+    extraData: {
+      venueNote: "A century-old estate wrapped in ivy and memories.",
+      storyChapters: [
+        { year: "2022", title: "The Bookshop", text: "A quiet autumn evening, a little bookshop on the corner of Maple Street. He reached for the same book she did." },
+        { year: "2023", title: "First Letter", text: "He left a handwritten note in her favorite book. She found it three days later and smiled for hours." },
+        { year: "2024", title: "The Question", text: "On a garden bench, surrounded by fairy lights and old roses, he asked the only question that mattered." },
+        { title: "Forever Begins", text: "At the Heritage Garden Estate, two stories become one." },
+      ],
+      thingsToKnow: [
+        { label: "Vintage Garden Attire", detail: "Earthy tones · Florals · Smart casuals · Comfortable shoes for the garden" },
+        { label: "Travel from the Airport", detail: "45 minutes from the city airport" },
+        { label: "Accommodation", detail: "The Garden Inn - special guest rates" },
+      ],
+    },
+  };
+}
+
+const templateSamples: Record<string, () => Partial<InviteData>> = {
+  "jardin-eternel": getKeepsakeSample,
+  "the-royal-darbar": getDarbarSample,
+  "the-maharani": getMaharaniSample,
+  "azure-vows": getAzureSample,
+  "whispered-vows": getWhisperedSample,
+};
+
 export function getDemoInviteData(templateId: string): InviteData {
   const category = getTemplateCategory(templateId);
   const template = getAnimatedTemplate(templateId);
@@ -234,13 +391,5 @@ export function getDemoInviteData(templateId: string): InviteData {
     };
   }
 
-  if (templateId === "jardin-eternel") {
-    return { ...base, ...getKeepsakeSample() };
-  }
-
-  if (templateId === "the-royal-darbar") {
-    return { ...base, ...getDarbarSample() };
-  }
-
-  return base;
+  return { ...base, ...templateSamples[templateId]?.() };
 }

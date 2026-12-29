@@ -3,6 +3,7 @@ export interface WeddingEvent {
   date: string;
   venue: string;
   time: string;
+  note?: string;
 }
 
 export interface InviteData {

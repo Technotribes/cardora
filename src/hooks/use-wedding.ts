@@ -7,6 +7,7 @@ interface WeddingEvent {
   date: string;
   venue: string;
   time: string;
+  note?: string;
 }
 
 interface WeddingInvite {

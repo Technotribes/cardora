@@ -21,10 +21,12 @@ import {
   filterTemplates,
   getAnimatedTemplate,
 } from "@/lib/templates/animated-templates";
+import { getStoryWording } from "@/lib/templates/story-wording";
 import { getTemplateCategory } from "@/components/animated-invite/template-registry";
 import { ImageUpload } from "@/components/shared/image-upload";
 import { MusicUpload } from "@/components/shared/music-upload";
 import { useInvite, useCreateInvite, useUpdateInvite } from "@/hooks/use-wedding";
+import { useIsAdmin } from "@/hooks/use-user";
 import { toast } from "sonner";
 import { ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -37,6 +39,13 @@ interface EventRow {
   date: string;
   venue: string;
   time: string;
+  note?: string;
+}
+
+interface ChapterRow {
+  year: string;
+  title: string;
+  text: string;
 }
 
 interface ThingsToKnowRow {
@@ -202,6 +211,8 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const createInvite = useCreateInvite();
   const updateInviteMutation = useUpdateInvite(inviteId ?? "");
 
+  const isAdmin = useIsAdmin();
+
   const isEditing = !!inviteId;
 
   const [previewTemplateId, setPreviewTemplateId] = useState<string | null>(null);
@@ -235,6 +246,8 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const [invitationHeading, setInvitationHeading] = useState("");
   const [invitationLine, setInvitationLine] = useState("");
   const [closingMessage, setClosingMessage] = useState("");
+  const [venueNote, setVenueNote] = useState("");
+  const [chapters, setChapters] = useState<ChapterRow[]>([]);
 
   useEffect(() => {
     if (existingInvite && isEditing) {
@@ -264,6 +277,13 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
         setInvitationHeading((extra.invitationHeading as string) ?? "");
         setInvitationLine((extra.invitationLine as string) ?? "");
         setClosingMessage((extra.closingMessage as string) ?? "");
+        setVenueNote((extra.venueNote as string) ?? "");
+        const savedChapters = extra.storyChapters as Partial<ChapterRow>[] | undefined;
+        if (Array.isArray(savedChapters)) {
+          setChapters(
+            savedChapters.map(({ year = "", title = "", text = "" }) => ({ year, title, text })),
+          );
+        }
         const ttk = extra.thingsToKnow as ThingsToKnowRow[] | undefined;
         if (ttk && Array.isArray(ttk)) {
           setThingsToKnow(ttk);
@@ -277,9 +297,14 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const showCinematicFields =
     templateCategory === "cinematic" || templateCategory === "interactive";
   const showExtraDataFields = showMultiEventFields;
-  const showGalleryField = selectedTemplateId === "the-royal-darbar";
+  const isRoyalDarbar = selectedTemplateId === "the-royal-darbar";
+  const isJardinEternel = selectedTemplateId === "jardin-eternel";
+  const storyWording = getStoryWording(selectedTemplateId);
+  const showStoryFields = storyWording !== undefined;
+  const showGalleryField =
+    isRoyalDarbar || showStoryFields || (isAdmin && !isJardinEternel);
   const showKeepsakeFields =
-    selectedTemplateId === "jardin-eternel" || showGalleryField;
+    isJardinEternel || isRoyalDarbar || showStoryFields;
 
   const filtered = filterTemplates(category);
 
@@ -297,6 +322,12 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   function updateEvent(index: number, field: keyof EventRow, value: string) {
     setEvents(
       events.map((e, i) => (i === index ? { ...e, [field]: value } : e)),
+    );
+  }
+
+  function updateChapter(index: number, change: Partial<ChapterRow>) {
+    setChapters(
+      chapters.map((chapter, i) => (i === index ? { ...chapter, ...change } : chapter)),
     );
   }
 
@@ -330,32 +361,41 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
       extraData.invitationHeading = invitationHeading.trim();
     if (invitationLine.trim()) extraData.invitationLine = invitationLine.trim();
     if (closingMessage.trim()) extraData.closingMessage = closingMessage.trim();
+    if (venueNote.trim()) extraData.venueNote = venueNote.trim();
+    const filledChapters = chapters.filter(
+      (chapter) => chapter.title.trim() || chapter.text.trim(),
+    );
+    if (filledChapters.length > 0) extraData.storyChapters = filledChapters;
     const filteredThingsToKnow = thingsToKnow.filter(
       (t) => t.label.trim() || t.detail.trim(),
     );
     if (filteredThingsToKnow.length > 0)
       extraData.thingsToKnow = filteredThingsToKnow;
 
+    const emptyValue = isEditing ? null : undefined;
     const payload = {
       slug: slug.trim().toLowerCase(),
       templateId: selectedTemplateId,
-      groomName: groomName || undefined,
-      brideName: brideName || undefined,
-      weddingDate: weddingDate || undefined,
-      venue: venue || undefined,
-      venueAddress: venueAddress || undefined,
-      story: story || undefined,
-      weddingTime: weddingTime || undefined,
-      couplePhoto: couplePhoto ?? undefined,
-      backgroundImage: backgroundImage ?? undefined,
+      groomName: groomName || emptyValue,
+      brideName: brideName || emptyValue,
+      weddingDate: weddingDate || emptyValue,
+      venue: venue || emptyValue,
+      venueAddress: venueAddress || emptyValue,
+      story: story || emptyValue,
+      weddingTime: weddingTime || emptyValue,
+      couplePhoto: couplePhoto ?? emptyValue,
+      heroImage: heroImage ?? emptyValue,
+      musicUrl: musicUrl ?? emptyValue,
+      backgroundImage: backgroundImage ?? emptyValue,
       galleryImages: showGalleryField ? galleryImages : undefined,
-      groomFatherName: groomFatherName || undefined,
-      groomMotherName: groomMotherName || undefined,
-      brideFatherName: brideFatherName || undefined,
-      brideMotherName: brideMotherName || undefined,
-      coupleMessage: coupleMessage || undefined,
-      events: events.length > 0 ? events : undefined,
-      extraData: Object.keys(extraData).length > 0 ? extraData : undefined,
+      groomFatherName: groomFatherName || emptyValue,
+      groomMotherName: groomMotherName || emptyValue,
+      brideFatherName: brideFatherName || emptyValue,
+      brideMotherName: brideMotherName || emptyValue,
+      coupleMessage: coupleMessage || emptyValue,
+      events: events.length > 0 ? events : emptyValue,
+      extraData:
+        isEditing || Object.keys(extraData).length > 0 ? extraData : undefined,
     };
 
     try {
@@ -648,8 +688,9 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
             <CardTitle>Invitation Wording</CardTitle>
             <CardDescription>
               Optional wording. Leave a field empty to use the standard text.
-              Label your Things to Know items Dress Code, Transportation,
-              Accommodation or Gifts to give each its own icon.
+              {showStoryFields
+                ? " Use words like Attire, Travel, Stay or Gift in your Things to Know labels to place each one in the right section."
+                : " Label your Things to Know items Dress Code, Transportation, Accommodation or Gifts to give each its own icon."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -659,7 +700,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 id="invitation-heading"
                 value={invitationHeading}
                 onChange={(e) => setInvitationHeading(e.target.value)}
-                placeholder="Together with their families"
+                placeholder={storyWording?.heading ?? "Together with their families"}
                 maxLength={120}
                 rows={2}
               />
@@ -670,7 +711,10 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 id="invitation-line"
                 value={invitationLine}
                 onChange={(e) => setInvitationLine(e.target.value)}
-                placeholder="request the pleasure of your company as they celebrate their marriage"
+                placeholder={
+                  storyWording?.line ??
+                  "request the pleasure of your company as they celebrate their marriage"
+                }
                 maxLength={240}
                 rows={2}
               />
@@ -681,11 +725,86 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 id="closing-message"
                 value={closingMessage}
                 onChange={(e) => setClosingMessage(e.target.value)}
-                placeholder="Thank you for being part of our story."
+                placeholder={
+                  storyWording?.closing ?? "Thank you for being part of our story."
+                }
                 maxLength={400}
                 rows={2}
               />
             </div>
+            {showStoryFields && (
+              <div className="space-y-2">
+                <Label htmlFor="venue-note">Venue Description</Label>
+                <Textarea
+                  id="venue-note"
+                  value={venueNote}
+                  onChange={(e) => setVenueNote(e.target.value)}
+                  placeholder="A line or two about the place"
+                  maxLength={400}
+                  rows={2}
+                />
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {showStoryFields && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Story Chapters</CardTitle>
+            <CardDescription>
+              Moments from your story, shown one after another
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {chapters.map((chapter, index) => (
+              <div key={index} className="space-y-3 rounded-lg border p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium">Chapter {index + 1}</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`Remove chapter ${index + 1}`}
+                    onClick={() => setChapters(chapters.filter((_, i) => i !== index))}
+                    className="text-destructive h-8 w-8 p-0"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-[7rem_1fr]">
+                  <Input
+                    aria-label={`Chapter ${index + 1} year`}
+                    value={chapter.year}
+                    onChange={(e) => updateChapter(index, { year: e.target.value })}
+                    placeholder="Year"
+                    maxLength={20}
+                  />
+                  <Input
+                    aria-label={`Chapter ${index + 1} title`}
+                    value={chapter.title}
+                    onChange={(e) => updateChapter(index, { title: e.target.value })}
+                    placeholder="e.g. How We Met"
+                    maxLength={80}
+                  />
+                </div>
+                <Textarea
+                  aria-label={`Chapter ${index + 1} text`}
+                  value={chapter.text}
+                  onChange={(e) => updateChapter(index, { text: e.target.value })}
+                  placeholder="What happened?"
+                  maxLength={500}
+                  rows={2}
+                />
+              </div>
+            ))}
+            <Button
+              variant="outline"
+              onClick={() => setChapters([...chapters, { year: "", title: "", text: "" }])}
+              className="w-full"
+            >
+              <Plus className="mr-2 h-4 w-4" /> Add Chapter
+            </Button>
           </CardContent>
         </Card>
       )}
@@ -757,6 +876,19 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                       placeholder="e.g. 6 PM Onwards"
                     />
                   </div>
+                  {showStoryFields && (
+                    <div className="space-y-1 sm:col-span-2">
+                      <Label className="text-xs">Short Description</Label>
+                      <Input
+                        value={event.note ?? ""}
+                        onChange={(e) =>
+                          updateEvent(index, "note", e.target.value)
+                        }
+                        placeholder="e.g. A night of music and dance"
+                        maxLength={200}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

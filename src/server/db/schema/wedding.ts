@@ -32,7 +32,7 @@ export const weddingInvite = createTable("wedding_invite", {
   brideFatherName: text("bride_father_name"),
   brideMotherName: text("bride_mother_name"),
   coupleMessage: text("couple_message"),
-  events: jsonb("events").$type<{ name: string; date: string; venue: string; time: string }[]>(),
+  events: jsonb("events").$type<{ name: string; date: string; venue: string; time: string; note?: string }[]>(),
   extraData: jsonb("extra_data").$type<Record<string, unknown>>(),
   isPaid: boolean("is_paid").default(false).notNull(),
   createdAt: timestamp("created_at")
