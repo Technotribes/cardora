@@ -50,35 +50,50 @@ export function useRoyalEntrance(
 
     timelineRef.current = gsap
       .timeline({ onComplete: finish })
-      .to(select("[data-seal]"), { autoAlpha: 0, scale: 0.92, duration: 0.45, ease: "power2.in" }, 0)
-      .to(select("[data-leaf='left']"), { rotateY: 80, duration: 1.7, ease: "power2.inOut" }, 0.3)
-      .to(select("[data-leaf='right']"), { rotateY: -80, duration: 1.7, ease: "power2.inOut" }, 0.3)
-      .to(select("[data-stage]"), { scale: 2.5, duration: 1.9, ease: "power2.in" }, 1)
-      .to(select("[data-cover]"), { opacity: 0, duration: 0.9, ease: "power1.inOut" }, 1.95)
+      .to(select("[data-seal]"), { scale: 0.95, duration: 0.14, ease: "power2.out" }, 0)
+      .to(select("[data-seal]"), { autoAlpha: 0, duration: 0.4, ease: "power1.in" }, 0.12)
+      .to(select("[data-leaf='left']"), { rotateY: 1.6, duration: 0.16, ease: "power3.out" }, 0.42)
+      .to(select("[data-leaf='right']"), { rotateY: -1.1, duration: 0.18, ease: "power3.out" }, 0.45)
+      .to(select("[data-light]"), { opacity: 1, duration: 2.2, ease: "power1.inOut" }, 0.45)
+      .to(select("[data-leaf='left']"), { rotateY: 84, duration: 2.5, ease: "power2.inOut" }, 0.62)
+      .to(select("[data-leaf='right']"), { rotateY: -81, duration: 2.6, ease: "power2.inOut" }, 0.76)
+      .to(select("[data-leaf-shade]"), { opacity: 0.62, duration: 2.4, ease: "power2.inOut" }, 0.66)
+      .to(select("[data-stage]"), { scale: 3.6, duration: 2.4, ease: "power2.in" }, 1.25)
+      .to(select("[data-beyond]"), { scale: 1, duration: 2.4, ease: "power2.in" }, 1.25)
+      .set(select("[data-haze]"), { scale: 0.45 }, 0)
+      .to(select("[data-haze]"), { opacity: 1, scale: 3.4, duration: 1.25, ease: "power2.in" }, 2.25)
+      .to(select("[data-cover]"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 3.45)
       .fromTo(
         select("[data-bloom]"),
-        { autoAlpha: 0, scale: 0.6 },
+        { autoAlpha: 0, scale: 0.7 },
         { autoAlpha: 1, scale: 1, duration: 1.4, ease: "power2.out" },
-        2.4,
+        3.4,
       )
       .fromTo(
         select("[data-name]"),
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.2, ease: "power2.out" },
-        2.6,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 1, stagger: 0.18, ease: "power2.out" },
+        3.65,
       )
       .fromTo(
         select("[data-hero-scene]"),
-        { autoAlpha: 0, yPercent: 9 },
-        { autoAlpha: 1, yPercent: 0, duration: 1.8, ease: "power2.out" },
-        3.6,
+        { autoAlpha: 0, scale: 1.05 },
+        { autoAlpha: 1, scale: 1, duration: 2.2, ease: "power2.out" },
+        4.2,
       )
       .fromTo(
         select("[data-hero-line]"),
-        { autoAlpha: 0, y: 10 },
-        { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" },
-        4.3,
+        { autoAlpha: 0, y: 8 },
+        { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power2.out" },
+        4.8,
       );
+
+    select<HTMLElement>("[data-dust]").forEach((speck) => {
+      const start = 1.1 + Number(speck.dataset.delay);
+      timelineRef.current
+        ?.to(speck, { opacity: 0.75, duration: 0.6, ease: "power1.inOut" }, start)
+        .to(speck, { x: Number(speck.dataset.dust), y: -26, duration: 2.2, ease: "none" }, start);
+    });
   }, [finish, prefersReducedMotion, rootRef]);
 
   const replay = useCallback(() => {

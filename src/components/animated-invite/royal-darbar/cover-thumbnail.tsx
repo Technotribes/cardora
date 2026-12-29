@@ -8,7 +8,7 @@ export function RoyalDarbarThumbnail() {
   return (
     <div className={styles.thumbnail}>
       <div className={styles.thumbnailStage}>
-        <PalaceDoorway />
+        <PalaceDoorway isThumbnail />
       </div>
       <InitialsSeal initials={SAMPLE_INITIALS} className={styles.thumbnailSeal} />
     </div>
