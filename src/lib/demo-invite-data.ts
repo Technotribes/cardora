@@ -105,7 +105,7 @@ const religionHashtagMap: Record<TemplateReligion, string> = {
 const SAMPLE_LEAD_DAYS = 300;
 const SATURDAY = 6;
 
-function getKeepsakeSample(): Partial<InviteData> {
+function getSampleCalendar() {
   const wedding = new Date();
   wedding.setUTCDate(wedding.getUTCDate() + SAMPLE_LEAD_DAYS);
   wedding.setUTCDate(wedding.getUTCDate() + ((SATURDAY - wedding.getUTCDay() + 7) % 7));
@@ -122,8 +122,14 @@ function getKeepsakeSample(): Partial<InviteData> {
     });
   };
 
+  return { weddingDate: wedding.toISOString().slice(0, 10), dayLabel };
+}
+
+function getKeepsakeSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+
   return {
-    weddingDate: wedding.toISOString().slice(0, 10),
+    weddingDate,
     weddingTime: "4:00 PM",
     receptionDate: null,
     heroImage: null,
@@ -145,6 +151,41 @@ function getKeepsakeSample(): Partial<InviteData> {
         { label: "Transportation", detail: "A shuttle leaves the hotel lobby at 2:45 PM and returns at midnight." },
         { label: "Accommodation", detail: "Rooms are held at a nearby hotel. Mention our names when you book." },
         { label: "Gifts", detail: "Your presence is the only gift we need. A handwritten wish would be treasured." },
+      ],
+    },
+  };
+}
+
+function getDarbarSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+
+  return {
+    groomName: "Arjun",
+    brideName: "Meera",
+    groomFatherName: "Rajesh Malhotra",
+    groomMotherName: "Sunita Malhotra",
+    brideFatherName: "Vikram Kapoor",
+    brideMotherName: "Anjali Kapoor",
+    weddingDate,
+    weddingTime: "5:00 PM",
+    receptionDate: null,
+    heroImage: null,
+    couplePhoto: null,
+    backgroundImage: null,
+    galleryImages: [],
+    events: [
+      { name: "Welcome Dinner", date: dayLabel(-2), venue: "The Lotus Court", time: "7:00 PM" },
+      { name: "Music Night", date: dayLabel(-1), venue: "Starlight Banquet Hall", time: "6:30 PM" },
+      { name: "Wedding Ceremony", date: dayLabel(0), venue: demo.venue, time: "5:00 PM" },
+      { name: "Reception", date: dayLabel(0), venue: demo.venue, time: "8:00 PM" },
+    ],
+    extraData: {
+      hashtag: "#ArjunWedsMeera",
+      thingsToKnow: [
+        { label: "Dress Code", detail: "Festive formal. Jewel tones and gold are warmly encouraged." },
+        { label: "Transportation", detail: "Complimentary valet parking is available at the main entrance." },
+        { label: "Accommodation", detail: "Rooms are held at a nearby hotel. Mention our names when you book." },
+        { label: "Gifts", detail: "Your blessings are the only gift we need." },
       ],
     },
   };
@@ -195,6 +236,10 @@ export function getDemoInviteData(templateId: string): InviteData {
 
   if (templateId === "jardin-eternel") {
     return { ...base, ...getKeepsakeSample() };
+  }
+
+  if (templateId === "the-royal-darbar") {
+    return { ...base, ...getDarbarSample() };
   }
 
   return base;
