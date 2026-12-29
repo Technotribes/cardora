@@ -256,6 +256,15 @@ export const animatedTemplates: AnimatedTemplate[] = [
     showsOnlySampleUntilPaid: true,
     priceInCents: 2900,
   },
+  {
+    id: "the-royal-darbar",
+    name: "The Royal Darbar",
+    description: "Carved palace doors part onto a sunset palace, event plaques and a royal gallery",
+    category: "Premium",
+    preview: "🏰",
+    features: ["opening palace doors", "event plaques", "photo gallery"],
+    showsOnlySampleUntilPaid: true,
+  },
 ];
 
 export function getAnimatedTemplate(id: string) {
