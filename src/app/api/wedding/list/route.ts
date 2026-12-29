@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail, withAdminAccess } from "@/server/admin";
 import { getApiSession } from "@/server/auth-helpers";
 import { getUserInvites } from "@/server/db/queries/wedding";
 
@@ -9,5 +10,8 @@ export async function GET(request: NextRequest) {
   }
 
   const invites = await getUserInvites(session.user.id);
-  return NextResponse.json(invites);
+  const isAdmin = isAdminEmail(session.user.email);
+  return NextResponse.json(
+    invites.map((invite) => withAdminAccess(invite, isAdmin)),
+  );
 }

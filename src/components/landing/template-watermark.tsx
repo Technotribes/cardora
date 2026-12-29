@@ -1,6 +1,7 @@
 "use client";
 
 import { platform } from "@/lib/platform";
+import { useWatermarkHidden } from "@/components/animated-invite/shared/watermark-visibility";
 
 /**
  * Cardora watermark overlay for template previews.
@@ -8,6 +9,9 @@ import { platform } from "@/lib/platform";
  * Removed after purchase.
  */
 export function TemplateWatermark({ color = "currentColor" }: { color?: string }) {
+  const isHidden = useWatermarkHidden();
+  if (isHidden) return null;
+
   return (
     <div className="pointer-events-none fixed inset-0 z-[95] overflow-hidden select-none">
       {/* Repeating diagonal watermarks */}

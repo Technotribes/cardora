@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AnimatedInviteEditor } from "@/components/animated-invite/animated-invite-editor";
 import { useUserInvites, useDeleteInvite } from "@/hooks/use-wedding";
-import { useUserProfile } from "@/hooks/use-user";
+import { useIsAdmin, useUserProfile } from "@/hooks/use-user";
 import {
   useCreateRazorpayOrder,
   useVerifyPayment,
@@ -71,6 +71,7 @@ function InviteListView({
 }) {
   const { data: invites, isLoading, isError, refetch } = useUserInvites();
   const deleteInvite = useDeleteInvite();
+  const isAdmin = useIsAdmin();
   const { data: profile } = useUserProfile();
   const createOrder = useCreateRazorpayOrder();
   const verifyPayment = useVerifyPayment();
@@ -153,6 +154,7 @@ function InviteListView({
       <div className="flex items-center justify-between">
         <p className="text-muted-foreground text-sm">
           {invites?.length ?? 0} invite{(invites?.length ?? 0) !== 1 ? "s" : ""}
+          {isAdmin && " · Admin access: every template is unlocked"}
         </p>
         <Button onClick={onCreateInvite}>
           <Plus className="mr-2 h-4 w-4" /> New Invite

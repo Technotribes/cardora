@@ -45,6 +45,10 @@ const registry: Record<string, LazyTemplate> = {
   "golden-gurdwara": lazy(() => import("./templates/multi-event/golden-gurdwara-template")),
   "punjabi-vibrance": lazy(() => import("./templates/multi-event/punjabi-vibrance-template")),
   "jardin-eternel": lazy(() => import("./templates/multi-event/jardin-eternel-template")),
+  "the-royal-darbar": lazy(() => import("./templates/multi-event/royal-darbar-template")),
+  "the-maharani": lazy(() => import("./templates/multi-event/the-maharani-template")),
+  "azure-vows": lazy(() => import("./templates/multi-event/azure-vows-template")),
+  "whispered-vows": lazy(() => import("./templates/multi-event/whispered-vows-template")),
 };
 
 export function getTemplateComponent(templateId: string): LazyTemplate | null {
@@ -54,7 +58,7 @@ export function getTemplateComponent(templateId: string): LazyTemplate | null {
 export const TEMPLATE_CATEGORIES: Record<string, string[]> = {
   base: ["floral-elegance", "mountain-peak", "mediterranean-elegance", "indian-heritage", "minimal-modern", "romantic-garden", "royal-palace", "golden-night"],
   interactive: ["motion-video", "theater-luxury"],
-  "multi-event": ["beach", "mountains-dark", "city", "raabta", "laavan", "mandap-ceremony", "devi-divine", "royal-rajput", "chapel-grace", "garden-blessing", "cathedral-grandeur", "nikkah-elegance", "mughal-grandeur", "golden-gurdwara", "punjabi-vibrance", "jardin-eternel"],
+  "multi-event": ["beach", "mountains-dark", "city", "raabta", "laavan", "mandap-ceremony", "devi-divine", "royal-rajput", "chapel-grace", "garden-blessing", "cathedral-grandeur", "nikkah-elegance", "mughal-grandeur", "golden-gurdwara", "punjabi-vibrance", "jardin-eternel", "the-royal-darbar", "the-maharani", "azure-vows", "whispered-vows"],
   cinematic: ["cinematic-film", "cinematic-scroll"],
 };
 

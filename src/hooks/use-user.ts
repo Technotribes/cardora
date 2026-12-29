@@ -34,6 +34,7 @@ interface UserProfile {
 export const userKeys = {
   all: ["user"] as const,
   profile: () => [...userKeys.all, "profile"] as const,
+  access: () => [...userKeys.all, "access"] as const,
 };
 
 export function useUserProfile() {
@@ -41,6 +42,15 @@ export function useUserProfile() {
     queryKey: userKeys.profile(),
     queryFn: () => apiClient<UserProfile>("/api/user/profile"),
   });
+}
+
+export function useIsAdmin() {
+  const { data } = useQuery({
+    queryKey: userKeys.access(),
+    queryFn: () => apiClient<{ isAdmin: boolean }>("/api/user/access"),
+    staleTime: 0,
+  });
+  return data?.isAdmin ?? false;
 }
 
 export function useUpdateProfile() {

@@ -3,11 +3,13 @@
 import { Suspense } from "react";
 import { getTemplateComponent } from "./template-registry";
 import GenericTemplate from "./templates/generic-template";
+import { HideWatermark } from "./shared/watermark-visibility";
 import type { InviteData } from "./types";
 
 interface PublicWeddingViewProps {
   invite: InviteData;
   isDemo: boolean;
+  hideWatermark?: boolean;
 }
 
 function TemplateSkeleton() {
@@ -21,7 +23,23 @@ function TemplateSkeleton() {
   );
 }
 
-export function PublicWeddingView({ invite, isDemo }: PublicWeddingViewProps) {
+export function PublicWeddingView({
+  hideWatermark = false,
+  ...view
+}: PublicWeddingViewProps) {
+  if (!hideWatermark) return <InviteTemplate {...view} />;
+
+  return (
+    <HideWatermark>
+      <InviteTemplate {...view} />
+    </HideWatermark>
+  );
+}
+
+function InviteTemplate({
+  invite,
+  isDemo,
+}: Omit<PublicWeddingViewProps, "hideWatermark">) {
   const TemplateComponent = getTemplateComponent(invite.templateId);
 
   if (!TemplateComponent) {

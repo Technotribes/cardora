@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminUserId, withAdminAccess } from "@/server/admin";
 import { getWeddingInviteBySlug } from "@/server/db/queries/wedding";
 import { platform } from "@/lib/platform";
 
@@ -9,11 +10,13 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
-  const invite = await getWeddingInviteBySlug(slug);
+  const stored = await getWeddingInviteBySlug(slug);
 
-  if (!invite) {
+  if (!stored) {
     return NextResponse.json({ error: "Invite not found" }, { status: 404 });
   }
+
+  const invite = withAdminAccess(stored, await isAdminUserId(stored.userId));
 
   // If unpaid, return demo data with a flag
   if (!invite.isPaid) {

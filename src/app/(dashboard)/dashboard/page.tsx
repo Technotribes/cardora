@@ -1,3 +1,4 @@
+import { isAdminEmail } from "@/server/admin";
 import { getSession } from "@/server/better-auth/server";
 import { getUserProfile } from "@/server/db/queries/user";
 import { getUserCards } from "@/server/db/queries/card";
@@ -39,7 +40,8 @@ export default async function DashboardPage() {
   ]);
 
   const cardCount = cards.length;
-  const activeInvites = invites.filter((i) => i.isPaid).length;
+  const isAdmin = isAdminEmail(session?.user.email);
+  const activeInvites = invites.filter((i) => isAdmin || i.isPaid).length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">

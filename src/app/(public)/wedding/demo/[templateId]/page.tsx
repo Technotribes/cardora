@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 import { getDemoInviteData } from "@/lib/demo-invite-data";
 import { PublicWeddingView } from "@/components/animated-invite/public-wedding-view";
+import { HideWatermarkForAdmin } from "@/components/animated-invite/shared/watermark-visibility";
 import { pageTitle } from "@/lib/platform";
 import type { Metadata } from "next";
 
@@ -33,5 +34,9 @@ export default async function TemplateDemoPage({ params }: Props) {
 
   const demoData = getDemoInviteData(templateId);
 
-  return <PublicWeddingView invite={demoData} isDemo={true} />;
+  return (
+    <HideWatermarkForAdmin>
+      <PublicWeddingView invite={demoData} isDemo={true} />
+    </HideWatermarkForAdmin>
+  );
 }
