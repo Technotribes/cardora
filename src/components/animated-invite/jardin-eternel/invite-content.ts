@@ -55,13 +55,13 @@ const NOTE_PATTERNS: [GuestNoteKind, RegExp][] = [
 
 const NOTE_ORDER: GuestNoteKind[] = ["dress", "travel", "stay", "other", "gift"];
 
-function clean(value: unknown): string | null {
+export function clean(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function parseCalendarDate(value: string | null): CalendarDate | null {
+export function parseCalendarDate(value: string | null): CalendarDate | null {
   if (!value) return null;
   const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
   if (iso) {
@@ -81,7 +81,7 @@ function toOrdinal({ year, month, day }: CalendarDate) {
   return year * 10000 + month * 100 + day;
 }
 
-function describeDate(date: CalendarDate): DateParts {
+export function describeDate(date: CalendarDate): DateParts {
   const utc = new Date(Date.UTC(date.year, date.month - 1, date.day));
   const part = (options: Intl.DateTimeFormatOptions) =>
     utc.toLocaleDateString(platform.formatLocale, { ...options, timeZone: "UTC" });

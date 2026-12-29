@@ -20,14 +20,16 @@ import {
 } from "@/components/ui/select";
 import { useSubmitRSVP } from "@/hooks/use-rsvp";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 interface RsvpModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   inviteSlug: string;
+  className?: string;
 }
 
-export function RsvpModal({ open, onOpenChange, inviteSlug }: RsvpModalProps) {
+export function RsvpModal({ open, onOpenChange, inviteSlug, className }: RsvpModalProps) {
   const submitRsvp = useSubmitRSVP();
 
   const [guestName, setGuestName] = useState("");
@@ -76,7 +78,7 @@ export function RsvpModal({ open, onOpenChange, inviteSlug }: RsvpModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-md">
+      <DialogContent className={cn("max-h-[85vh] overflow-y-auto sm:max-w-md", className)}>
         <DialogHeader>
           <DialogTitle>RSVP</DialogTitle>
         </DialogHeader>
