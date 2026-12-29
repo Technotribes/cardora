@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Menu, LogOut, ChevronDown, Settings } from "lucide-react";
+import { Menu, LogOut, ChevronDown, Settings, ShieldCheck } from "lucide-react";
 import { authClient } from "@/server/better-auth/client";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,6 +20,7 @@ import { DashboardSidebar } from "./dashboard-sidebar";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 import { APP_NAME } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -28,9 +29,28 @@ interface DashboardLayoutProps {
     email: string;
     image?: string | null;
   };
+  isAdmin?: boolean;
 }
 
-export function DashboardLayout({ children, user }: DashboardLayoutProps) {
+function AdminBadge({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 px-2 py-0.5 text-[11px] font-semibold text-[#7A5A00] dark:text-[#E8C860]",
+        className,
+      )}
+    >
+      <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+      Admin
+    </span>
+  );
+}
+
+export function DashboardLayout({
+  children,
+  user,
+  isAdmin = false,
+}: DashboardLayoutProps) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   async function handleSignOut() {
@@ -84,6 +104,7 @@ export function DashboardLayout({ children, user }: DashboardLayoutProps) {
               <p className="truncate text-sm font-medium text-[#1A1A1A] dark:text-[#F0E8D8]">{user.name}</p>
               <p className="truncate text-[11px] text-[#6B6560] dark:text-[#A09888]">{user.email}</p>
             </div>
+            {isAdmin && <AdminBadge />}
           </div>
         </div>
       </aside>
@@ -139,16 +160,25 @@ export function DashboardLayout({ children, user }: DashboardLayoutProps) {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            {isAdmin && <AdminBadge className="hidden sm:inline-flex" />}
             {/* User menu */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="gap-2 rounded-full px-2 hover:bg-[#F3F0EB] dark:hover:bg-white/10">
-                  <Avatar className="h-8 w-8 border border-[#E8E4DE] dark:border-white/10">
-                    <AvatarImage src={user.image ?? undefined} />
-                    <AvatarFallback className="bg-gradient-to-br from-[#D4AF37] to-[#B8860B] text-xs font-semibold text-white">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
+                  <span className="relative">
+                    <Avatar className="h-8 w-8 border border-[#E8E4DE] dark:border-white/10">
+                      <AvatarImage src={user.image ?? undefined} />
+                      <AvatarFallback className="bg-gradient-to-br from-[#D4AF37] to-[#B8860B] text-xs font-semibold text-white">
+                        {initials}
+                      </AvatarFallback>
+                    </Avatar>
+                    {isAdmin && (
+                      <span className="absolute -right-1 -bottom-1 rounded-full bg-[#7A5A00] p-0.5 text-white sm:hidden">
+                        <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                        <span className="sr-only">Admin</span>
+                      </span>
+                    )}
+                  </span>
                   <span className="hidden text-sm font-medium text-[#1A1A1A] sm:inline-block dark:text-[#F0E8D8]">
                     {user.name}
                   </span>
@@ -159,6 +189,7 @@ export function DashboardLayout({ children, user }: DashboardLayoutProps) {
                 <div className="px-3 py-2">
                   <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#F0E8D8]">{user.name}</p>
                   <p className="text-xs text-[#6B6560] dark:text-[#A09888]">{user.email}</p>
+                  {isAdmin && <AdminBadge className="mt-1.5" />}
                 </div>
                 <DropdownMenuSeparator className="bg-[#E8E4DE] dark:bg-white/10" />
                 <DropdownMenuItem asChild>

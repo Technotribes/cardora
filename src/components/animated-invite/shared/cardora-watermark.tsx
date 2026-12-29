@@ -2,8 +2,12 @@
 
 import { motion } from "framer-motion";
 import { platform } from "@/lib/platform";
+import { useWatermarkHidden } from "./watermark-visibility";
 
 export function CardoraWatermark({ className }: { className?: string }) {
+  const isHidden = useWatermarkHidden();
+  if (isHidden) return null;
+
   return (
     <motion.p
       initial={{ opacity: 0 }}

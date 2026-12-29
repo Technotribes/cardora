@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { isAdminEmail } from "@/server/admin";
 import { getSession } from "@/server/better-auth/server";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 
@@ -20,6 +21,7 @@ export default async function DashboardRootLayout({
         email: session.user.email,
         image: session.user.image,
       }}
+      isAdmin={isAdminEmail(session.user.email)}
     >
       {children}
     </DashboardLayout>
