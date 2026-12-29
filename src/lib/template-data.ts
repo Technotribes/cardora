@@ -71,6 +71,18 @@ export const TEMPLATES: Template[] = [
     features: ["Opening garden gates", "Mobile-friendly design", "Editable wording", "Share via link"],
   },
   {
+    id: "the-royal-darbar",
+    name: "The Royal Darbar",
+    category: "Wedding Invitations",
+    price: "C$49.99",
+    description: "Carved palace doors part onto a glowing sunset court - deep burgundy, royal blue and antique gold for a celebration fit for a darbar.",
+    tags: ["Wedding", "Animated", "Royal"],
+    colors: { bg: "from-[#6D1F2A] to-[#172D62]", accent: "#D9B877", text: "#F7F0E5" },
+    style: "wedding",
+    includes: ["Animated palace entrance", "Event plaques", "Formal invitation panel", "Photo gallery", "RSVP form", "Venue directions", "Guest information"],
+    features: ["Opening palace doors", "Mobile-friendly design", "Editable wording", "Share via link"],
+  },
+  {
     id: "noir-atelier",
     name: "Noir Atelier",
     category: "Business Cards",
