@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { isAdminUserId, withAdminAccess } from "@/server/admin";
 import { getWeddingInviteBySlug } from "@/server/db/queries/wedding";
 import { PublicWeddingView } from "@/components/animated-invite/public-wedding-view";
 import { platform, pageTitle } from "@/lib/platform";
@@ -9,6 +10,13 @@ import type { Metadata } from "next";
 const demo = platform.demoData;
 
 type StoredInvite = NonNullable<Awaited<ReturnType<typeof getWeddingInviteBySlug>>>;
+
+async function loadInvite(slug: string) {
+  const stored = await getWeddingInviteBySlug(slug);
+  if (!stored) return null;
+  const isAdminOwned = await isAdminUserId(stored.userId);
+  return { invite: withAdminAccess(stored, isAdminOwned), isAdminOwned };
+}
 
 function getFullSample(invite: StoredInvite) {
   const template = getAnimatedTemplate(invite.templateId);
@@ -22,13 +30,13 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const invite = await getWeddingInviteBySlug(slug);
+  const loaded = await loadInvite(slug);
 
-  if (!invite) {
+  if (!loaded) {
     return { title: pageTitle("Invite Not Found") };
   }
 
-  const { groomName, brideName, story } = getFullSample(invite) ?? invite;
+  const { groomName, brideName, story } = getFullSample(loaded.invite) ?? loaded.invite;
   const names = [groomName, brideName].filter(Boolean).join(" & ");
 
   return {
@@ -41,11 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PublicWeddingPage({ params }: Props) {
   const { slug } = await params;
-  const invite = await getWeddingInviteBySlug(slug);
+  const loaded = await loadInvite(slug);
 
-  if (!invite) {
+  if (!loaded) {
     notFound();
   }
+
+  const { invite, isAdminOwned } = loaded;
 
   const isDemo = !invite.isPaid;
 
@@ -83,6 +93,7 @@ export default async function PublicWeddingPage({ params }: Props) {
         extraData: invite.extraData ?? null,
       }}
       isDemo={isDemo}
+      hideWatermark={isAdminOwned}
     />
   );
 }

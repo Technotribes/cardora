@@ -8,12 +8,19 @@ import { X, Check, ShoppingBag, Sparkles, Shield, CreditCard } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/server/better-auth/client";
 import { useCreateRazorpayOrder, useVerifyPayment, useRazorpayCheckout } from "@/hooks/use-payment";
+import { useIsAdmin } from "@/hooks/use-user";
 import { type Template } from "@/lib/template-data";
 import { getAnimatedTemplate } from "@/lib/templates/animated-templates";
 
 /* ================================================================== */
 /*  Buy Flow States                                                   */
 /* ================================================================== */
+
+function getAdminEditorHref(template: Template) {
+  return getAnimatedTemplate(template.id)
+    ? `/dashboard/animated-invite?template=${template.id}`
+    : "/dashboard/card";
+}
 
 type FlowStep = "checkout" | "processing" | "success" | "error";
 
@@ -56,6 +63,7 @@ export function BuyButton({
   size?: "default" | "sm" | "lg";
   className?: string;
 }) {
+  const isAdmin = useIsAdmin();
   const [isOpen, setIsOpen] = useState(false);
   const { isLoggedIn } = useSession();
   const router = useRouter();
@@ -69,6 +77,21 @@ export function BuyButton({
     }
     setIsOpen(true);
   }, [isLoggedIn, router, pathname]);
+
+  if (isAdmin) {
+    return (
+      <Button
+        asChild
+        size={size}
+        className={`gap-2 bg-gradient-to-r from-[#D4AF37] to-[#C6A85A] text-white hover:from-[#C09A2F] hover:to-[#B89848] ${className ?? ""}`}
+      >
+        <Link href={getAdminEditorHref(template)}>
+          <Sparkles className="h-4 w-4" />
+          Customize Template
+        </Link>
+      </Button>
+    );
+  }
 
   return (
     <>
