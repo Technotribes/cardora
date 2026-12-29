@@ -4,7 +4,6 @@ import {
   Great_Vibes,
   Montserrat,
   Raleway,
-  Cinzel,
   Lora,
   Source_Code_Pro,
   DM_Serif_Display,
@@ -17,6 +16,7 @@ import {
   Philosopher,
   Abril_Fatface,
 } from "next/font/google";
+import localFont from "next/font/local";
 
 export const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -48,10 +48,11 @@ export const raleway = Raleway({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-export const cinzel = Cinzel({
-  subsets: ["latin"],
+export const cinzel = localFont({
+  src: "../assets/fonts/cinzel-latin.woff2",
   variable: "--font-cinzel",
-  weight: ["400", "500", "700"],
+  weight: "400 900",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const lora = Lora({
