@@ -30,6 +30,7 @@ import { ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Eye, X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { MAX_GALLERY_IMAGES } from "@/lib/validators";
 
 interface EventRow {
   name: string;
@@ -220,6 +221,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const [weddingTime, setWeddingTime] = useState("");
   const [couplePhoto, setCouplePhoto] = useState<string | null>(null);
   const [backgroundImage, setBackgroundImage] = useState<string | null>(null);
+  const [galleryImages, setGalleryImages] = useState<string[]>([]);
   const [groomFatherName, setGroomFatherName] = useState("");
   const [groomMotherName, setGroomMotherName] = useState("");
   const [brideFatherName, setBrideFatherName] = useState("");
@@ -249,6 +251,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
       setWeddingTime(existingInvite.weddingTime ?? "");
       setCouplePhoto(existingInvite.couplePhoto);
       setBackgroundImage(existingInvite.backgroundImage);
+      setGalleryImages(existingInvite.galleryImages ?? []);
       setGroomFatherName(existingInvite.groomFatherName ?? "");
       setGroomMotherName(existingInvite.groomMotherName ?? "");
       setBrideFatherName(existingInvite.brideFatherName ?? "");
@@ -274,7 +277,9 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const showCinematicFields =
     templateCategory === "cinematic" || templateCategory === "interactive";
   const showExtraDataFields = showMultiEventFields;
-  const showKeepsakeFields = selectedTemplateId === "jardin-eternel";
+  const showGalleryField = selectedTemplateId === "the-royal-darbar";
+  const showKeepsakeFields =
+    selectedTemplateId === "jardin-eternel" || showGalleryField;
 
   const filtered = filterTemplates(category);
 
@@ -343,6 +348,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
       weddingTime: weddingTime || undefined,
       couplePhoto: couplePhoto ?? undefined,
       backgroundImage: backgroundImage ?? undefined,
+      galleryImages: showGalleryField ? galleryImages : undefined,
       groomFatherName: groomFatherName || undefined,
       groomMotherName: groomMotherName || undefined,
       brideFatherName: brideFatherName || undefined,
@@ -874,6 +880,51 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 />
               </div>
             </>
+          )}
+
+          {showGalleryField && (
+            <div className="space-y-2">
+              <Label>Gallery Photos</Label>
+              <p className="text-muted-foreground text-xs">
+                Add up to {MAX_GALLERY_IMAGES} photos. The gallery stays hidden
+                until you add one.
+              </p>
+              {galleryImages.length > 0 && (
+                <ul className="flex flex-wrap gap-3 pt-2">
+                  {galleryImages.map((image, index) => (
+                    <li key={`${index}-${image}`} className="relative">
+                      <div
+                        role="img"
+                        aria-label={`Gallery photo ${index + 1}`}
+                        className="h-32 w-24 rounded-lg border bg-cover bg-center"
+                        style={{ backgroundImage: `url("${image}")` }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGalleryImages((images) =>
+                            images.filter((_, position) => position !== index),
+                          )
+                        }
+                        aria-label={`Remove gallery photo ${index + 1}`}
+                        className="absolute -top-2 -right-2 rounded-full bg-red-500 p-1 text-white transition-colors hover:bg-red-600"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {galleryImages.length < MAX_GALLERY_IMAGES && (
+                <ImageUpload
+                  value={null}
+                  onChange={(url) => {
+                    if (url) setGalleryImages((images) => [...images, url]);
+                  }}
+                  type="couple"
+                />
+              )}
+            </div>
           )}
 
           <div className="space-y-2">

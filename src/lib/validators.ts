@@ -66,6 +66,8 @@ export const createCardSchema = z.object({
 
 export type CreateCardInput = z.infer<typeof createCardSchema>;
 
+export const MAX_GALLERY_IMAGES = 12;
+
 export const createWeddingInviteSchema = z.object({
   slug: z
     .string()
@@ -82,6 +84,7 @@ export const createWeddingInviteSchema = z.object({
   story: z.string().max(2000).optional(),
   couplePhoto: z.string().optional(),
   backgroundImage: z.string().optional(),
+  galleryImages: z.array(z.string()).max(MAX_GALLERY_IMAGES).optional(),
   weddingTime: z.string().optional(),
   groomFatherName: z.string().max(100).optional(),
   groomMotherName: z.string().max(100).optional(),
