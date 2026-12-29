@@ -122,7 +122,6 @@ export function useRoyalEntrance(
     isBlocked: isReady && phase !== "settled",
     canReplay: !prefersReducedMotion,
     open,
-    skip: finish,
     replay,
   };
 }

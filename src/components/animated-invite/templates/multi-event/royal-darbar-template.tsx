@@ -30,7 +30,7 @@ export default function RoyalDarbarTemplate({ invite, isDemo }: TemplateProps) {
   const [isRsvpOpen, setIsRsvpOpen] = useState(false);
   const { isPlaying, toggle } = useMusicPlayer(invite.musicUrl);
   const content = useMemo(() => buildDarbarContent(invite), [invite]);
-  const { phase, isBlocked, canReplay, open, skip, replay } = useRoyalEntrance(
+  const { phase, isBlocked, canReplay, open, replay } = useRoyalEntrance(
     rootRef,
     contentRef,
   );
@@ -42,7 +42,6 @@ export default function RoyalDarbarTemplate({ invite, isDemo }: TemplateProps) {
           initials={content.initials}
           isOpening={phase === "opening"}
           onOpen={open}
-          onSkip={skip}
         />
       )}
       <main ref={contentRef} className={styles.content} tabIndex={-1} inert={isBlocked}>

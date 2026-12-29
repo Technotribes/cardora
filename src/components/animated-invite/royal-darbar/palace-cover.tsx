@@ -6,7 +6,6 @@ interface PalaceCoverProps {
   initials: [string, string];
   isOpening: boolean;
   onOpen: () => void;
-  onSkip: () => void;
 }
 
 export function PalaceDoorway() {
@@ -24,7 +23,7 @@ export function PalaceDoorway() {
   );
 }
 
-export function PalaceCover({ initials, isOpening, onOpen, onSkip }: PalaceCoverProps) {
+export function PalaceCover({ initials, isOpening, onOpen }: PalaceCoverProps) {
   return (
     <div className={styles.cover} data-cover>
       <div className={styles.stage} data-stage aria-hidden="true">
@@ -42,11 +41,6 @@ export function PalaceCover({ initials, isOpening, onOpen, onSkip }: PalaceCover
           <span className={styles.coverTag}>Open</span>
         </span>
       </button>
-      {isOpening && (
-        <button type="button" className={styles.skipButton} onClick={onSkip}>
-          Skip intro
-        </button>
-      )}
     </div>
   );
 }
