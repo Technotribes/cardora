@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { RsvpModal } from "@/components/rsvp/rsvp-modal";
-import { useMusicPlayer } from "@/hooks/use-music-player";
+import { useOpeningMusic } from "@/hooks/use-opening-music";
 import { buildKeepsakeContent } from "../../jardin-eternel/invite-content";
 import { OpeningCover } from "../../jardin-eternel/opening-cover";
 import { ScratchReveal } from "../../jardin-eternel/scratch-reveal";
@@ -23,16 +23,30 @@ import { MusicToggleButton } from "../../shared/music-toggle-button";
 import type { TemplateProps } from "../../types";
 import styles from "../../jardin-eternel/jardin-eternel.module.css";
 
+const DEFAULT_MUSIC = "/audio/jardin-eternel-loop.mp3";
+
 export default function JardinEternelTemplate({ invite, isDemo }: TemplateProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLElement>(null);
   const [isRsvpOpen, setIsRsvpOpen] = useState(false);
-  const { isPlaying, toggle } = useMusicPlayer(invite.musicUrl);
+  const { isPlaying, start, stop, restartOnNextPlay } = useOpeningMusic(
+    invite.musicUrl ?? DEFAULT_MUSIC,
+  );
   const content = useMemo(() => buildKeepsakeContent(invite), [invite]);
   const { phase, isBlocked, canReplay, open, replay } = useOpeningSequence(
     rootRef,
     contentRef,
   );
+
+  const openWithMusic = () => {
+    start();
+    open();
+  };
+
+  const replayFromStart = () => {
+    restartOnNextPlay();
+    replay();
+  };
 
   return (
     <div ref={rootRef} className={styles.page}>
@@ -40,7 +54,7 @@ export default function JardinEternelTemplate({ invite, isDemo }: TemplateProps)
         <OpeningCover
           initials={content.initials}
           isOpening={phase === "opening"}
-          onOpen={open}
+          onOpen={openWithMusic}
         />
       )}
       <main ref={contentRef} className={styles.content} tabIndex={-1} inert={isBlocked}>
@@ -60,13 +74,13 @@ export default function JardinEternelTemplate({ invite, isDemo }: TemplateProps)
         <Venue content={content} />
         <PracticalDetails content={content} />
         <RsvpInvitation onRespond={() => setIsRsvpOpen(true)} />
-        <Closing content={content} onReplay={canReplay ? replay : undefined} />
+        <Closing content={content} onReplay={canReplay ? replayFromStart : undefined} />
         <CardoraWatermark className={styles.watermark} />
       </main>
-      {invite.musicUrl && phase === "settled" && (
+      {phase === "settled" && (
         <MusicToggleButton
           isPlaying={isPlaying}
-          onToggle={toggle}
+          onToggle={isPlaying ? stop : start}
           className={styles.musicButton}
         />
       )}
