@@ -46,7 +46,7 @@ export function CardPreviewDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>
             {cardType === "business"
@@ -59,7 +59,7 @@ export function CardPreviewDialog({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center justify-center py-8">
+        <div className="flex min-w-0 items-center justify-center py-8">
           {cardType === "business" && businessData && (
             <FlippableCard
               width={businessDims.width}

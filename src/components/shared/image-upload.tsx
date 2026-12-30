@@ -76,7 +76,7 @@ export function ImageUpload({ value, onChange, type, className }: ImageUploadPro
           onDragLeave={() => setDragOver(false)}
           onDrop={handleDrop}
           className={cn(
-            "flex h-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed transition-colors",
+            "flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 px-3 py-4 text-center border-dashed transition-colors",
             dragOver
               ? "border-primary bg-primary/5"
               : "border-muted-foreground/20 hover:border-muted-foreground/40",
@@ -112,7 +112,7 @@ export function ImageUpload({ value, onChange, type, className }: ImageUploadPro
       />
 
       {!value && (
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             variant="outline"
