@@ -36,7 +36,7 @@ export function PublicWeddingView({
   ...view
 }: PublicWeddingViewProps) {
   const template = (
-    <div className="contents" style={getNameFitStyle(view.invite)}>
+    <div className="w-full" style={getNameFitStyle(view.invite)}>
       <InviteTemplate {...view} />
     </div>
   );
