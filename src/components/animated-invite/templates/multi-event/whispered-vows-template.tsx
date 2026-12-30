@@ -40,7 +40,7 @@ function VDivider() {
   return (
     <div className="flex items-center justify-center gap-3 py-1">
       <div className="h-px w-10 bg-gradient-to-r from-transparent to-[#5A4830]/15" />
-      <span className="text-[8px] text-[#5A4830]/25">❧</span>
+      <span className="text-[11px] text-[#5A4830]/25">❧</span>
       <div className="h-px w-10 bg-gradient-to-l from-transparent to-[#5A4830]/15" />
     </div>
   );
@@ -123,7 +123,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             </div>
             <div className="text-center">
               <p
-                className="text-[9px] tracking-[0.5em] text-[#5A4830]/45 uppercase"
+                className="text-[11px] tracking-[0.5em] text-[#5A4830]/45 uppercase"
                 style={{ fontFamily: "var(--font-cinzel)" }}
               >
                 A Love Story
@@ -140,7 +140,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
               transition={{ repeat: Infinity, duration: 2 }}
             >
               <p
-                className="text-[8px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
+                className="text-[11px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Open the Book
@@ -212,7 +212,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                 />
               )}
               <p
-                className="text-center text-[9px] tracking-[0.5em] text-[#5A4830]/45 uppercase"
+                className="text-center text-[11px] tracking-[0.5em] text-[#5A4830]/45 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {content.heading}
@@ -243,7 +243,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
               )}
               {content.venue && (
                 <p
-                  className="mt-1 text-center text-[9px] tracking-[0.12em] text-[#5A4830]/35 uppercase"
+                  className="mt-1 text-center text-[11px] tracking-[0.12em] text-[#5A4830]/35 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   {content.venue}
@@ -252,7 +252,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             </div>
             <div className="mx-auto mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#8B4040]/15 shadow-inner">
               <span
-                className="text-[9px] font-bold text-[#8B4040]/40"
+                className="text-[11px] font-bold text-[#8B4040]/40"
                 style={{ fontFamily: "var(--font-cinzel)" }}
               >
                 {content.monogram}
@@ -266,7 +266,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             transition={{ repeat: Infinity, duration: 2.5 }}
           >
             <p
-              className="text-[7px] tracking-[0.2em] text-[#5A4830]/25 uppercase"
+              className="text-[10px] tracking-[0.2em] text-[#5A4830]/60 uppercase"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               Scroll
@@ -287,7 +287,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
               {content.families.length > 0 && (
                 <>
                   <p
-                    className="text-[9px] tracking-[0.4em] text-[#5A4830]/40 uppercase"
+                    className="text-[11px] tracking-[0.4em] text-[#5A4830]/40 uppercase"
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     With Blessings Of
@@ -313,7 +313,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                         }}
                       >
                         <p
-                          className="text-[8px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
+                          className="text-[11px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
                           style={{ fontFamily: "var(--font-montserrat)" }}
                         >
                           {f.side}&apos;s Family
@@ -347,7 +347,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             <div className="mx-auto max-w-md">
               <div className="mb-6 text-center">
                 <p
-                  className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                  className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   Our Story
@@ -368,7 +368,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                   }}
                 >
                   <p
-                    className="text-[9px] font-bold text-[#5A4830]/40"
+                    className="text-[11px] font-bold text-[#5A4830]/40"
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     Page {storyPage + 1} of {chapters.length}{" "}
@@ -402,7 +402,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                 <button
                   disabled={storyPage === 0}
                   onClick={() => setStoryPage(Math.max(0, storyPage - 1))}
-                  className={`text-[9px] tracking-[0.12em] text-[#5A4830]/40 uppercase transition-opacity ${storyPage === 0 ? "opacity-0" : "hover:text-[#5A4830]/60"}`}
+                  className={`-m-3 p-3 text-[11px] tracking-[0.12em] text-[#5A4830]/70 uppercase transition-opacity ${storyPage === 0 ? "opacity-0" : "hover:text-[#5A4830]/60"}`}
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   ← Prev Page
@@ -413,7 +413,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                       key={i}
                       aria-label={`Page ${i + 1}`}
                       onClick={() => setStoryPage(i)}
-                      className={`h-1.5 rounded-full transition-all ${i === storyPage ? "w-4 bg-[#5A4830]/35" : "w-1.5 bg-[#5A4830]/12"}`}
+                      className={`relative h-1.5 rounded-full before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] transition-all ${i === storyPage ? "w-4 bg-[#5A4830]/35" : "w-1.5 bg-[#5A4830]/12"}`}
                     />
                   ))}
                 </div>
@@ -422,7 +422,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                   onClick={() =>
                     setStoryPage(Math.min(chapters.length - 1, storyPage + 1))
                   }
-                  className={`text-[9px] tracking-[0.12em] text-[#5A4830]/40 uppercase transition-opacity ${storyPage === chapters.length - 1 ? "opacity-0" : "hover:text-[#5A4830]/60"}`}
+                  className={`-m-3 p-3 text-[11px] tracking-[0.12em] text-[#5A4830]/70 uppercase transition-opacity ${storyPage === chapters.length - 1 ? "opacity-0" : "hover:text-[#5A4830]/60"}`}
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   Next Page →
@@ -437,7 +437,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             <div className="mx-auto max-w-lg">
               <div className="mb-10 text-center">
                 <p
-                  className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                  className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   The Celebrations
@@ -483,7 +483,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                               {ev.name}
                             </p>
                             <p
-                              className="text-[8px] text-[#5A4830]/25"
+                              className="text-[11px] text-[#5A4830]/25"
                               style={{ fontFamily: "var(--font-montserrat)" }}
                             >
                               tap to unseal
@@ -508,7 +508,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                           </h3>
                           {ev.note && (
                             <p
-                              className="mt-1 text-[10px] text-[#5A4830]/40 italic"
+                              className="mt-1 text-[11px] text-[#5A4830]/40 italic"
                               style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                               {ev.note}
@@ -554,7 +554,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
           >
             <div className="mx-auto max-w-md text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 What to Wear
@@ -590,7 +590,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
             <div className="mx-auto max-w-md">
               <div className="text-center">
                 <p
-                  className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                  className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   Good to Know
@@ -652,7 +652,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
           >
             <div className="mx-auto max-w-md text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 The Venue
@@ -693,7 +693,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
           <section className="px-6 py-24">
             <div className="mx-auto max-w-2xl text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Captured Moments
@@ -711,7 +711,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                     <BookOpen className="h-5 w-5 text-[#5A4830]/40" />
                   </div>
                   <p
-                    className="text-[9px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
+                    className="text-[11px] tracking-[0.3em] text-[#5A4830]/35 uppercase"
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     Open Photo Album
@@ -796,7 +796,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
         >
           <div className="mx-auto max-w-sm text-center">
             <p
-              className="text-[9px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
+              className="text-[11px] tracking-[0.4em] text-[#5A4830]/35 uppercase"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               We await you
@@ -842,7 +842,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                 {content.names}
               </h3>
               <p
-                className="mt-1 text-[9px] text-[#5A4830]/30"
+                className="mt-1 text-[11px] text-[#5A4830]/30"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {[content.dateLabel, content.hashtag]
@@ -850,7 +850,7 @@ export default function WhisperedVowsTemplate({ invite }: TemplateProps) {
                   .join(" · ")}
               </p>
             </div>
-            <CardoraWatermark className="mt-6 text-[9px] text-[#5A4830]/18" />
+            <CardoraWatermark className="mt-6 text-[11px] text-[#5A4830]/18" />
           </div>
         </motion.section>
 

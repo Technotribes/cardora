@@ -308,7 +308,7 @@ export default function FloralEleganceTemplate({ invite, isDemo }: TemplateProps
               splitBy="word"
               as="h1"
               trigger="inView"
-              className="justify-center font-serif text-5xl font-light leading-tight text-rose-800 sm:text-6xl lg:text-7xl"
+              className="justify-center font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-rose-800 sm:text-6xl lg:text-7xl"
             />
 
             {/* Floral heart divider */}
@@ -339,7 +339,7 @@ export default function FloralEleganceTemplate({ invite, isDemo }: TemplateProps
               splitBy="word"
               as="h1"
               trigger="inView"
-              className="justify-center font-serif text-5xl font-light leading-tight text-rose-800 sm:text-6xl lg:text-7xl"
+              className="justify-center font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-rose-800 sm:text-6xl lg:text-7xl"
             />
           </motion.div>
 
@@ -415,7 +415,7 @@ export default function FloralEleganceTemplate({ invite, isDemo }: TemplateProps
                     <span className="font-serif text-3xl font-semibold text-rose-600 sm:text-4xl">
                       {String(unit.value).padStart(2, "0")}
                     </span>
-                    <span className="mt-1 text-xs tracking-wider text-rose-400 uppercase">
+                    <span className="whitespace-nowrap mt-1 text-[10px] sm:text-xs tracking-normal sm:tracking-wider text-rose-400 uppercase">
                       {unit.label}
                     </span>
                   </motion.div>
@@ -728,7 +728,7 @@ export default function FloralEleganceTemplate({ invite, isDemo }: TemplateProps
               <Button
                 variant="outline"
                 size="lg"
-                className="flex-1 border-rose-200 text-rose-600 hover:bg-rose-50"
+                className="bg-transparent flex-1 border-rose-200 text-rose-600 hover:bg-rose-50"
                 onClick={() => void handleShare()}
               >
                 <Share2 className="mr-2 h-4 w-4" /> Share
@@ -736,7 +736,7 @@ export default function FloralEleganceTemplate({ invite, isDemo }: TemplateProps
               <Button
                 variant="outline"
                 size="lg"
-                className="border-rose-200 text-rose-600 hover:bg-rose-50"
+                className="bg-transparent border-rose-200 text-rose-600 hover:bg-rose-50"
                 onClick={() => {
                   void fetch("/api/download/invite", { method: "POST" }).then(
                     (r) => {

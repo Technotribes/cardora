@@ -396,7 +396,7 @@ export default function RomanticGardenTemplate({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.7 }}
-          className="text-center font-serif text-5xl italic text-green-900/80 sm:text-6xl"
+          className="text-center font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] italic text-green-900/80 sm:text-6xl"
         >
           {invite.groomName}
         </motion.h1>
@@ -416,7 +416,7 @@ export default function RomanticGardenTemplate({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 1.0 }}
-          className="text-center font-serif text-5xl italic text-green-900/80 sm:text-6xl"
+          className="text-center font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] italic text-green-900/80 sm:text-6xl"
         >
           {invite.brideName}
         </motion.h1>
@@ -661,7 +661,7 @@ export default function RomanticGardenTemplate({
                     <p className="font-serif text-2xl italic text-green-900/70 sm:text-3xl">
                       {String(item.value).padStart(2, "0")}
                     </p>
-                    <p className="mt-1 text-[10px] tracking-[0.15em] text-green-600/40">
+                    <p className="whitespace-nowrap mt-1 text-[10px] tracking-normal sm:tracking-[0.15em] text-green-600/40">
                       {item.label}
                     </p>
                   </div>

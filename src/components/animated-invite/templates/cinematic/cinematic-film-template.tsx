@@ -159,12 +159,12 @@ function LetterboxBars() {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="flex h-20 w-20 items-center justify-center rounded-sm border border-[#DAA520]/30 bg-[#DAA520]/5 shadow-[0_0_20px_rgba(218,165,32,0.08)] backdrop-blur-sm sm:h-24 sm:w-24">
-        <span className="font-serif text-3xl font-light text-[#DAA520] sm:text-4xl">
+      <div className="flex h-14 w-14 items-center justify-center rounded-sm min-[430px]:h-20 min-[430px]:w-20 border border-[#DAA520]/30 bg-[#DAA520]/5 shadow-[0_0_20px_rgba(218,165,32,0.08)] backdrop-blur-sm sm:h-24 sm:w-24">
+        <span className="font-serif text-2xl font-light text-[#DAA520] min-[430px]:text-3xl sm:text-4xl">
           {String(value).padStart(2, "0")}
         </span>
       </div>
-      <span className="mt-3 text-[10px] font-light uppercase tracking-[0.3em] text-[#DAA520]/60">
+      <span className="mt-3 text-[10px] font-light uppercase tracking-[0.1em] text-[#DAA520]/60 sm:tracking-[0.3em]">
         {label}
       </span>
     </div>
@@ -355,7 +355,7 @@ export default function CinematicFilmTemplate({
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, delay: 3.3 }}
-            className="font-serif text-6xl font-light leading-tight text-white sm:text-7xl lg:text-8xl"
+            className="font-serif text-[length:min(3.75rem,var(--name-fit,3.75rem))] font-light leading-tight text-white sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))] lg:text-8xl"
           >
             {invite.groomName}
           </motion.h1>
@@ -375,7 +375,7 @@ export default function CinematicFilmTemplate({
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, delay: 4.0 }}
-            className="font-serif text-6xl font-light leading-tight text-white sm:text-7xl lg:text-8xl"
+            className="font-serif text-[length:min(3.75rem,var(--name-fit,3.75rem))] font-light leading-tight text-white sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))] lg:text-8xl"
           >
             {invite.brideName}
           </motion.h1>
@@ -637,7 +637,7 @@ export default function CinematicFilmTemplate({
                 <p className="mb-10 text-xs font-light uppercase tracking-[0.4em] text-[#DAA520]/50">
                   Counting Down to Forever
                 </p>
-                <div className="flex items-center justify-center gap-4 sm:gap-6">
+                <div className="flex items-center justify-center gap-1.5 min-[430px]:gap-3 sm:gap-6">
                   <CountdownUnit value={countdown.days} label="Days" />
                   <span className="mb-6 font-serif text-2xl text-[#DAA520]/30">
                     :

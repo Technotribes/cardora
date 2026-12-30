@@ -154,7 +154,7 @@ export default function MinimalModernTemplate({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-center text-5xl font-light tracking-tight sm:text-7xl"
+          className="text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light tracking-tight sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
         >
           {invite.groomName}
         </motion.h1>
@@ -176,7 +176,7 @@ export default function MinimalModernTemplate({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-center text-5xl font-light tracking-tight sm:text-7xl"
+          className="text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light tracking-tight sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
         >
           {invite.brideName}
         </motion.h1>
@@ -422,7 +422,7 @@ export default function MinimalModernTemplate({
                     <p className="text-3xl font-light tracking-tight sm:text-4xl">
                       {String(item.value).padStart(2, "0")}
                     </p>
-                    <p className="mt-1 text-[10px] font-light uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
+                    <p className="whitespace-nowrap mt-1 text-[10px] font-light uppercase tracking-normal sm:tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
                       {item.label}
                     </p>
                   </div>

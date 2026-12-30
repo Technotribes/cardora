@@ -825,7 +825,7 @@ export default function MughalGrandeurTemplate({ invite, isDemo }: TemplateProps
 
         {/* Couple Names */}
         <div className="hero-content-reveal text-center">
-          <h1 className="font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
             {invite.groomName}
           </h1>
 
@@ -836,7 +836,7 @@ export default function MughalGrandeurTemplate({ invite, isDemo }: TemplateProps
             <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#FFD700]/60 sm:w-24" />
           </div>
 
-          <h1 className="font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
             {invite.brideName}
           </h1>
         </div>
@@ -1055,7 +1055,7 @@ export default function MughalGrandeurTemplate({ invite, isDemo }: TemplateProps
                 ].map((unit) => (
                   <div key={unit.label} className="mughal-countdown text-center">
                     <div
-                      className="relative mx-auto flex h-18 w-18 items-center justify-center overflow-hidden border border-[#FFD700]/30 bg-[#051A0D]/70 sm:h-22 sm:w-22"
+                      className="relative mx-auto flex h-18 w-18 max-w-full items-center justify-center overflow-hidden border border-[#FFD700]/30 bg-[#051A0D]/70 sm:h-22 sm:w-22"
                       style={{
                         clipPath:
                           "polygon(50% 0%, 95% 15%, 100% 50%, 95% 85%, 50% 100%, 5% 85%, 0% 50%, 5% 15%)",
@@ -1075,7 +1075,7 @@ export default function MughalGrandeurTemplate({ invite, isDemo }: TemplateProps
                         {String(unit.value).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="mt-2 block text-[10px] tracking-[0.2em] text-[#FFF8E7]/50 uppercase">
+                    <span className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.2em] text-[#FFF8E7]/50 uppercase">
                       {unit.label}
                     </span>
                   </div>

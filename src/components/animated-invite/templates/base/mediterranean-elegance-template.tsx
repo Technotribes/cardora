@@ -324,7 +324,7 @@ export default function MediterraneanEleganceTemplate({ invite, isDemo }: Templa
               {/* Couple Names */}
               <motion.div variants={fadeInUp} transition={{ duration: 0.8 }}>
                 <h1
-                  className="font-serif text-5xl font-light leading-tight sm:text-6xl lg:text-7xl"
+                  className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight sm:text-6xl lg:text-7xl"
                   style={{ color: "#5a4f2e" }}
                 >
                   {invite.groomName}
@@ -358,7 +358,7 @@ export default function MediterraneanEleganceTemplate({ invite, isDemo }: Templa
                 </div>
 
                 <h1
-                  className="font-serif text-5xl font-light leading-tight sm:text-6xl lg:text-7xl"
+                  className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight sm:text-6xl lg:text-7xl"
                   style={{ color: "#5a4f2e" }}
                 >
                   {invite.brideName}
@@ -449,7 +449,7 @@ export default function MediterraneanEleganceTemplate({ invite, isDemo }: Templa
                       {String(unit.value).padStart(2, "0")}
                     </span>
                     <span
-                      className="mt-1 text-xs tracking-wider uppercase"
+                      className="whitespace-nowrap mt-1 text-[10px] sm:text-xs tracking-normal sm:tracking-wider uppercase"
                       style={{ color: "#9a8e6a" }}
                     >
                       {unit.label}

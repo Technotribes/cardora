@@ -41,7 +41,7 @@ function GoldDivider() {
     <div className="flex items-center justify-center gap-3 py-1">
       <div className="maharani-shimmer-line h-px w-14" />
       <span
-        className="text-[10px] text-[#B8960A]/55"
+        className="text-[11px] text-[#B8960A]/55"
         style={{ animation: "maharani-glow-pulse 3s ease-in-out infinite" }}
       >
         ✦
@@ -55,7 +55,7 @@ function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
     <div className="mb-12 text-center">
       <p
-        className="text-[9px] font-medium tracking-[0.4em] text-[#B8960A]/65 uppercase"
+        className="text-[11px] font-medium tracking-[0.4em] text-[#B8960A]/65 uppercase"
         style={{ fontFamily: "var(--font-cinzel)" }}
       >
         {label}
@@ -372,7 +372,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
               transition={{ repeat: Infinity, duration: 2 }}
             >
               <p
-                className="text-[10px] font-medium tracking-[0.4em] text-[#6B4A28]/60 uppercase"
+                className="text-[11px] font-medium tracking-[0.4em] text-[#6B4A28]/60 uppercase"
                 style={{ fontFamily: "var(--font-cinzel)" }}
               >
                 Tap to Open
@@ -388,7 +388,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
             transition={{ delay: 0.5 }}
           >
             <p
-              className="text-[9px] tracking-[0.5em] text-[#6B4A28]/40 uppercase"
+              className="text-[11px] tracking-[0.5em] text-[#6B4A28]/40 uppercase"
               style={{ fontFamily: "var(--font-cinzel)" }}
             >
               The Wedding of
@@ -590,7 +590,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
             style={{ opacity: heroOpacity }}
           >
             <p
-              className="text-[9px] font-medium tracking-[0.5em] text-[#6B4A28]/70 uppercase md:text-[10px]"
+              className="text-[11px] font-medium tracking-[0.5em] text-[#6B4A28]/70 uppercase md:text-[10px]"
               style={{ fontFamily: "var(--font-cinzel)" }}
             >
               {content.heading}
@@ -617,7 +617,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
               </div>
             )}
             <p
-              className="mt-1.5 text-[9px] tracking-[0.1em] text-[#6B4A28]/50"
+              className="mt-1.5 text-[11px] tracking-[0.1em] text-[#6B4A28]/50"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               {[content.venue, content.venueAddress]
@@ -633,7 +633,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
           >
             <div className="flex flex-col items-center gap-1 text-[#6B4A28]/40">
               <p
-                className="text-[7px] tracking-[0.2em] uppercase"
+                className="text-[10px] tracking-[0.2em] uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Scroll
@@ -664,7 +664,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                     className="rounded-2xl border border-[#D4AF37]/8 bg-[#FFFBF5]/50 p-6"
                   >
                     <p
-                      className="text-[9px] tracking-[0.3em] text-[#B8960A]/50 uppercase"
+                      className="text-[11px] tracking-[0.3em] text-[#B8960A]/50 uppercase"
                       style={{ fontFamily: "var(--font-cinzel)" }}
                     >
                       {family.side}&apos;s Family
@@ -723,7 +723,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                     transition={{ delay: 0.2 + i * 0.1 }}
                     className="flex flex-col items-center"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-[#D4AF37]/12 bg-[#FFFBF5]/60">
+                    <div className="flex h-16 w-16 max-w-full items-center justify-center rounded-xl border border-[#D4AF37]/12 bg-[#FFFBF5]/60">
                       <span
                         className="text-2xl font-bold text-[#3A1A10]/65"
                         style={{ fontFamily: "var(--font-playfair)" }}
@@ -732,7 +732,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                       </span>
                     </div>
                     <p
-                      className="mt-2 text-[8px] tracking-[0.2em] text-[#6B4A28]/45 uppercase"
+                      className="mt-2 text-[11px] tracking-[0.2em] text-[#6B4A28]/45 uppercase"
                       style={{ fontFamily: "var(--font-montserrat)" }}
                     >
                       {unit.label}
@@ -768,7 +768,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                       <Heart className="h-5 w-5 text-[#B8960A]/50" />
                     </div>
                     <p
-                      className="text-[10px] tracking-[0.3em] text-[#6B4A28]/50 uppercase"
+                      className="text-[11px] tracking-[0.3em] text-[#6B4A28]/50 uppercase"
                       style={{ fontFamily: "var(--font-montserrat)" }}
                     >
                       Tap to Read Our Story
@@ -792,7 +792,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                       >
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B8960A]/15 bg-[#B8960A]/[0.04]">
                           <span
-                            className="text-[10px] font-bold text-[#B8960A]/55"
+                            className="text-[11px] font-bold text-[#B8960A]/55"
                             style={{ fontFamily: "var(--font-montserrat)" }}
                           >
                             {step.year ?? "♥"}
@@ -882,7 +882,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                               </h3>
                               {event.note && (
                                 <p
-                                  className="mt-0.5 text-[10px] text-[#6B4A28]/55 italic"
+                                  className="mt-0.5 text-[11px] text-[#6B4A28]/55 italic"
                                   style={{
                                     fontFamily: "var(--font-cormorant)",
                                   }}
@@ -1265,7 +1265,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                       {m.label}
                     </p>
                     <p
-                      className="mt-0.5 text-[10px] text-[#6B4A28]/55"
+                      className="mt-0.5 text-[11px] text-[#6B4A28]/55"
                       style={{ fontFamily: "var(--font-cormorant)" }}
                     >
                       {m.detail}
@@ -1367,7 +1367,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
                       <MapPin className="h-5 w-5 text-[#B8960A]/50" />
                     </div>
                     <p
-                      className="text-[10px] tracking-[0.3em] text-[#6B4A28]/50 uppercase"
+                      className="text-[11px] tracking-[0.3em] text-[#6B4A28]/50 uppercase"
                       style={{ fontFamily: "var(--font-montserrat)" }}
                     >
                       Tap to Reveal Venue
@@ -1607,7 +1607,7 @@ export default function MaharaniTemplate({ invite }: TemplateProps) {
           </div>
         </motion.section>
 
-        <CardoraWatermark className="border-t border-[#D4AF37]/8 px-6 py-8 text-center text-[9px] text-[#6B4A28]/25" />
+        <CardoraWatermark className="border-t border-[#D4AF37]/8 px-6 py-8 text-center text-[11px] text-[#6B4A28]/25" />
 
         <button
           onClick={toggleMusic}

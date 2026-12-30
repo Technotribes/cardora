@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { getTemplateComponent } from "./template-registry";
 import GenericTemplate from "./templates/generic-template";
 import { HideWatermark } from "./shared/watermark-visibility";
@@ -23,17 +23,25 @@ function TemplateSkeleton() {
   );
 }
 
+function getNameFitStyle({ groomName, brideName }: InviteData) {
+  const words = `${groomName ?? ""} ${brideName ?? ""}`.split(/\s+/);
+  const longestWord = Math.max(1, ...words.map((word) => word.length));
+  return {
+    "--name-fit": `calc((100vw - 4rem) / ${(longestWord * 0.7).toFixed(2)})`,
+  } as CSSProperties;
+}
+
 export function PublicWeddingView({
   hideWatermark = false,
   ...view
 }: PublicWeddingViewProps) {
-  if (!hideWatermark) return <InviteTemplate {...view} />;
-
-  return (
-    <HideWatermark>
+  const template = (
+    <div className="contents" style={getNameFitStyle(view.invite)}>
       <InviteTemplate {...view} />
-    </HideWatermark>
+    </div>
   );
+
+  return hideWatermark ? <HideWatermark>{template}</HideWatermark> : template;
 }
 
 function InviteTemplate({

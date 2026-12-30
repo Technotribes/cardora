@@ -918,7 +918,7 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="relative z-10"
           >
-            <h1 className="font-serif text-5xl font-light leading-tight sm:text-6xl lg:text-7xl" style={{ color: CHARCOAL }}>
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight sm:text-6xl lg:text-7xl" style={{ color: CHARCOAL }}>
               {invite.groomName}
             </h1>
 
@@ -947,7 +947,7 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
               />
             </div>
 
-            <h1 className="font-serif text-5xl font-light leading-tight sm:text-6xl lg:text-7xl" style={{ color: CHARCOAL }}>
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight sm:text-6xl lg:text-7xl" style={{ color: CHARCOAL }}>
               {invite.brideName}
             </h1>
           </motion.div>
@@ -1000,19 +1000,19 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
           <div className="relative">
             {/* Central timeline line */}
             <div
-              className="timeline-line absolute top-0 left-1/2 h-full w-px -translate-x-1/2"
+              className="timeline-line absolute top-0 left-2 sm:left-1/2 h-full w-px -translate-x-1/2"
               style={{ backgroundColor: `${GOLD}33` }}
             />
 
             {/* Event cards alternating left/right */}
-            <div className="relative flex flex-col gap-12">
+            <div className="relative flex flex-col gap-8 sm:gap-12">
               {events.map((event, index) => {
                 const isLeft = index % 2 === 0;
                 return (
                   <div key={index} className="relative flex items-start">
                     {/* Timeline dot */}
                     <div
-                      className="absolute top-6 left-1/2 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2"
+                      className="absolute top-6 left-2 z-10 sm:left-1/2 h-4 w-4 -translate-x-1/2 rounded-full border-2"
                       style={{
                         borderColor: GOLD,
                         backgroundColor: IVORY,
@@ -1021,15 +1021,15 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
                     />
 
                     {/* Left side */}
-                    <div className={`w-[calc(50%-1.5rem)] ${isLeft ? "pr-4" : ""}`}>
+                    <div className={isLeft ? "w-full pl-8 sm:w-[calc(50%-1.5rem)] sm:pr-4 sm:pl-0" : "hidden sm:block sm:w-[calc(50%-1.5rem)]"}>
                       {isLeft && <ChapelEventCard event={event} index={index} />}
                     </div>
 
                     {/* Center spacer (for the line) */}
-                    <div className="w-12 shrink-0" />
+                    <div className="hidden w-12 shrink-0 sm:block" />
 
                     {/* Right side */}
-                    <div className={`w-[calc(50%-1.5rem)] ${!isLeft ? "pl-4" : ""}`}>
+                    <div className={!isLeft ? "w-full pl-8 sm:w-[calc(50%-1.5rem)] sm:pl-4" : "hidden sm:block sm:w-[calc(50%-1.5rem)]"}>
                       {!isLeft && <ChapelEventCard event={event} index={index} />}
                     </div>
                   </div>
@@ -1208,7 +1208,7 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
                     <CandleFlame delayClass={flameDelayClasses[i]} />
 
                     <div
-                      className="candle-reveal mx-auto flex h-16 w-16 items-center justify-center rounded-xl sm:h-20 sm:w-20"
+                      className="candle-reveal mx-auto flex h-16 w-16 max-w-full items-center justify-center rounded-xl sm:h-20 sm:w-20"
                       style={{
                         border: `1px solid ${ROSE}33`,
                         background: `linear-gradient(to top, ${GOLD}0d, ${IVORY}cc)`,
@@ -1220,7 +1220,7 @@ export default function ChapelGraceTemplate({ invite, isDemo }: TemplateProps) {
                       </span>
                     </div>
                     <span
-                      className="mt-2 block text-[10px] tracking-[0.2em] uppercase"
+                      className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.2em] uppercase"
                       style={{ color: `${CHARCOAL}66` }}
                     >
                       {unit.label}

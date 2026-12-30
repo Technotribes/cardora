@@ -836,7 +836,7 @@ export default function DeviDivineTemplate({ invite, isDemo }: TemplateProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 2.2 }}
           >
-            <h1 className="font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
               {invite.groomName}
             </h1>
 
@@ -863,7 +863,7 @@ export default function DeviDivineTemplate({ invite, isDemo }: TemplateProps) {
               />
             </div>
 
-            <h1 className="font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
               {invite.brideName}
             </h1>
           </motion.div>
@@ -1035,14 +1035,14 @@ export default function DeviDivineTemplate({ invite, isDemo }: TemplateProps) {
                   { label: "Seconds", value: countdown.seconds },
                 ].map((unit) => (
                   <div key={unit.label} className="devi-countdown text-center">
-                    <div className="relative mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-[#FFD700]/20 bg-[#1A0525]/70 shadow-inner sm:h-20 sm:w-20">
+                    <div className="relative mx-auto flex h-16 w-16 max-w-full items-center justify-center overflow-hidden rounded-xl border border-[#FFD700]/20 bg-[#1A0525]/70 shadow-inner sm:h-20 sm:w-20">
                       {/* Inner glow */}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFD700]/5 to-transparent" />
                       <span className="relative font-serif text-2xl font-semibold text-[#FFD700] sm:text-3xl">
                         {String(unit.value).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="mt-2 block text-[10px] tracking-[0.2em] text-[#FFF8E7]/40 uppercase">
+                    <span className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.2em] text-[#FFF8E7]/40 uppercase">
                       {unit.label}
                     </span>
                   </div>

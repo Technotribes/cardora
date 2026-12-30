@@ -808,7 +808,7 @@ export default function MandapCeremonyTemplate({ invite, isDemo }: TemplateProps
 
           {/* Couple Names with fire glow */}
           <div>
-            <h1 className="fire-name font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+            <h1 className="fire-name font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
               {invite.groomName}
             </h1>
 
@@ -819,7 +819,7 @@ export default function MandapCeremonyTemplate({ invite, isDemo }: TemplateProps
               <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#FFD700]/60 sm:w-24" />
             </div>
 
-            <h1 className="fire-name font-serif text-5xl font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
+            <h1 className="fire-name font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-light leading-tight text-[#FFD700] sm:text-6xl lg:text-7xl">
               {invite.brideName}
             </h1>
           </div>
@@ -993,12 +993,12 @@ export default function MandapCeremonyTemplate({ invite, isDemo }: TemplateProps
                   { label: "Seconds", value: countdown.seconds },
                 ].map((unit) => (
                   <div key={unit.label} className="fire-countdown text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl border border-[#FFD700]/30 bg-[#3d0c0c]/60 sm:h-20 sm:w-20">
+                    <div className="mx-auto flex h-16 w-16 max-w-full items-center justify-center rounded-xl border border-[#FFD700]/30 bg-[#3d0c0c]/60 sm:h-20 sm:w-20">
                       <span className="font-serif text-2xl font-semibold text-[#FFD700] sm:text-3xl">
                         {String(unit.value).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="mt-2 block text-[10px] tracking-[0.2em] text-[#FFF8E7]/50 uppercase">
+                    <span className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.2em] text-[#FFF8E7]/50 uppercase">
                       {unit.label}
                     </span>
                   </div>

@@ -669,7 +669,7 @@ export default function LaavanTemplate({ invite, isDemo }: TemplateProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
           >
-            <h1 className="font-serif text-5xl font-semibold leading-tight text-[#FF6F00] sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-semibold leading-tight text-[#FF6F00] sm:text-6xl lg:text-7xl">
               {invite.groomName}
             </h1>
 
@@ -696,7 +696,7 @@ export default function LaavanTemplate({ invite, isDemo }: TemplateProps) {
               />
             </div>
 
-            <h1 className="font-serif text-5xl font-semibold leading-tight text-[#FF6F00] sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-semibold leading-tight text-[#FF6F00] sm:text-6xl lg:text-7xl">
               {invite.brideName}
             </h1>
           </motion.div>
@@ -872,12 +872,12 @@ export default function LaavanTemplate({ invite, isDemo }: TemplateProps) {
                   { label: "Seconds", value: countdown.seconds },
                 ].map((unit) => (
                   <div key={unit.label} className="countdown-box text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl border border-[#FF6F00]/25 bg-[#1a1a3e]/70 sm:h-20 sm:w-20">
+                    <div className="mx-auto flex h-16 w-16 max-w-full items-center justify-center rounded-xl border border-[#FF6F00]/25 bg-[#1a1a3e]/70 sm:h-20 sm:w-20">
                       <span className="font-serif text-2xl font-semibold text-[#FF6F00] sm:text-3xl">
                         {String(unit.value).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="mt-2 block text-[10px] tracking-[0.2em] text-[#e8e0d0]/45 uppercase">
+                    <span className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.2em] text-[#e8e0d0]/45 uppercase">
                       {unit.label}
                     </span>
                   </div>

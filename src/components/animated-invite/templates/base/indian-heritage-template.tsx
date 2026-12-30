@@ -433,7 +433,7 @@ export default function IndianHeritageTemplate({ invite, isDemo }: TemplateProps
               {/* Couple Names */}
               <motion.div variants={fadeInUp} transition={{ duration: 0.8 }}>
                 <h1
-                  className="font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl"
+                  className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-bold leading-tight sm:text-6xl lg:text-7xl"
                   style={{ color: "#9a3412" }}
                 >
                   {invite.groomName}
@@ -472,7 +472,7 @@ export default function IndianHeritageTemplate({ invite, isDemo }: TemplateProps
                 </div>
 
                 <h1
-                  className="font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl"
+                  className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-bold leading-tight sm:text-6xl lg:text-7xl"
                   style={{ color: "#9a3412" }}
                 >
                   {invite.brideName}
@@ -584,7 +584,7 @@ export default function IndianHeritageTemplate({ invite, isDemo }: TemplateProps
                     >
                       {String(unit.value).padStart(2, "0")}
                     </span>
-                    <span className="mt-1 text-xs tracking-wider text-amber-600 uppercase">
+                    <span className="whitespace-nowrap mt-1 text-[10px] sm:text-xs tracking-normal sm:tracking-wider text-amber-600 uppercase">
                       {unit.label}
                     </span>
                   </motion.div>
@@ -951,7 +951,7 @@ export default function IndianHeritageTemplate({ invite, isDemo }: TemplateProps
               <Button
                 variant="outline"
                 size="lg"
-                className="flex-1 border-amber-300 text-amber-700 hover:bg-amber-50"
+                className="bg-transparent flex-1 border-amber-300 text-amber-700 hover:bg-amber-50"
                 onClick={() => void handleShare()}
               >
                 <Share2 className="mr-2 h-4 w-4" /> Share
@@ -959,7 +959,7 @@ export default function IndianHeritageTemplate({ invite, isDemo }: TemplateProps
               <Button
                 variant="outline"
                 size="lg"
-                className="border-amber-300 text-amber-700 hover:bg-amber-50"
+                className="bg-transparent border-amber-300 text-amber-700 hover:bg-amber-50"
                 onClick={() => {
                   void fetch("/api/download/invite", { method: "POST" }).then(
                     (r) => {
