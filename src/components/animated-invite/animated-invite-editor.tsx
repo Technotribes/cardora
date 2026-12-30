@@ -297,14 +297,16 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const showCinematicFields =
     templateCategory === "cinematic" || templateCategory === "interactive";
   const showExtraDataFields = showMultiEventFields;
-  const isRoyalDarbar = selectedTemplateId === "the-royal-darbar";
+  const hasRoyalFields =
+    selectedTemplateId === "the-royal-darbar" ||
+    selectedTemplateId === "kamal-bagh";
   const isJardinEternel = selectedTemplateId === "jardin-eternel";
   const storyWording = getStoryWording(selectedTemplateId);
   const showStoryFields = storyWording !== undefined;
   const showGalleryField =
-    isRoyalDarbar || showStoryFields || (isAdmin && !isJardinEternel);
+    hasRoyalFields || showStoryFields || (isAdmin && !isJardinEternel);
   const showKeepsakeFields =
-    isJardinEternel || isRoyalDarbar || showStoryFields;
+    isJardinEternel || hasRoyalFields || showStoryFields;
 
   const filtered = filterTemplates(category);
 
