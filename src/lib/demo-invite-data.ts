@@ -191,6 +191,41 @@ function getDarbarSample(): Partial<InviteData> {
   };
 }
 
+function getKamalBaghSample(): Partial<InviteData> {
+  const { weddingDate, dayLabel } = getSampleCalendar();
+
+  return {
+    groomName: "Kabir",
+    brideName: "Ananya",
+    groomFatherName: "Sanjay Mehra",
+    groomMotherName: "Ritu Mehra",
+    brideFatherName: "Anil Rao",
+    brideMotherName: "Lata Rao",
+    weddingDate,
+    weddingTime: "4:30 PM",
+    receptionDate: null,
+    heroImage: null,
+    couplePhoto: null,
+    backgroundImage: null,
+    galleryImages: [],
+    events: [
+      { name: "Mehendi", date: dayLabel(-2), venue: "The Garden Terrace", time: "4:00 PM" },
+      { name: "Sangeet", date: dayLabel(-1), venue: "Starlight Banquet Hall", time: "6:30 PM" },
+      { name: "Wedding Ceremony", date: dayLabel(0), venue: demo.venue, time: "4:30 PM" },
+      { name: "Reception", date: dayLabel(0), venue: demo.venue, time: "8:00 PM" },
+    ],
+    extraData: {
+      hashtag: "#KabirWedsAnanya",
+      thingsToKnow: [
+        { label: "Dress Code", detail: "Festive formal in soft pastels. Comfortable shoes are best for the garden." },
+        { label: "Transportation", detail: "Complimentary valet parking is available at the main entrance." },
+        { label: "Accommodation", detail: "Rooms are held at a nearby hotel. Mention our names when you book." },
+        { label: "Gifts", detail: "Your blessings are the only gift we need." },
+      ],
+    },
+  };
+}
+
 const EMPTY_MEDIA = {
   receptionDate: null,
   heroImage: null,
@@ -343,6 +378,7 @@ function getWhisperedSample(): Partial<InviteData> {
 const templateSamples: Record<string, () => Partial<InviteData>> = {
   "jardin-eternel": getKeepsakeSample,
   "the-royal-darbar": getDarbarSample,
+  "kamal-bagh": getKamalBaghSample,
   "the-maharani": getMaharaniSample,
   "azure-vows": getAzureSample,
   "whispered-vows": getWhisperedSample,
