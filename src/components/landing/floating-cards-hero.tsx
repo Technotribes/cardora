@@ -625,8 +625,9 @@ export function FloatingCardsHero() {
         {SHOWCASE_CARDS.map((card) => (
           <button
             key={card.id}
+            aria-label={`Show ${card.title}`}
             onClick={() => setActiveIndex(card.id)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
+            className={`relative h-1.5 rounded-full before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] transition-all duration-300 ${
               card.id === activeIndex
                 ? "w-6 bg-[#C9A34E]"
                 : "w-1.5 bg-muted-foreground/25 hover:bg-muted-foreground/50"

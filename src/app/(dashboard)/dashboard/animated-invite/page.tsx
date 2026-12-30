@@ -151,7 +151,7 @@ function InviteListView({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <p className="text-muted-foreground text-sm">
           {invites?.length ?? 0} invite{(invites?.length ?? 0) !== 1 ? "s" : ""}
           {isAdmin && " · Admin access: every template is unlocked"}
@@ -184,7 +184,7 @@ function InviteListView({
               className="cursor-pointer transition-shadow hover:shadow-md"
               onClick={() => onSelectInvite(invite.id)}
             >
-              <CardContent className="flex items-center gap-4 p-4">
+              <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4 sm:flex-nowrap">
                 <span className="text-2xl">{template?.preview ?? "💍"}</span>
 
                 <div className="min-w-0 flex-1">
@@ -207,7 +207,7 @@ function InviteListView({
                       )}
                     </Badge>
                   </div>
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-muted-foreground text-xs break-words">
                     /wedding/{invite.slug}
                     {(invite.groomName ?? invite.brideName) && (
                       <span className="ml-2">
@@ -219,7 +219,7 @@ function InviteListView({
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex w-full shrink-0 items-center justify-end gap-1 sm:w-auto">
                   {!invite.isPaid && (
                     <Button
                       size="sm"

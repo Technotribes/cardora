@@ -116,7 +116,7 @@ export function ProfileForm() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col items-center gap-6 sm:flex-row">
             {form.profileImage ? (
               <div
                 className="h-20 w-20 shrink-0 rounded-full border-2 bg-cover bg-center"
@@ -136,7 +136,7 @@ export function ProfileForm() {
               value={form.profileImage}
               onChange={(url) => updateField("profileImage", url)}
               type="profile"
-              className="flex-1"
+              className="w-full min-w-0 sm:flex-1"
             />
           </div>
         </CardContent>

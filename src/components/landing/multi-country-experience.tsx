@@ -234,8 +234,8 @@ export function TheCosmopolitanExperience() {
     <div className="min-h-screen bg-[#0A0E18]">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-white/5 bg-[#0A0E18]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+          <div className="flex items-center min-w-0 gap-2 sm:gap-4">
             <Link href="/templates/the-cosmopolitan">
               <Button variant="ghost" size="sm" className="gap-1.5 text-[#4A90D0]"><ArrowLeft className="h-3.5 w-3.5" /> Back</Button>
             </Link>
