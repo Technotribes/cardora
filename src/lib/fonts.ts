@@ -1,51 +1,41 @@
-import {
-  Playfair_Display,
-  Cormorant_Garamond,
-  Great_Vibes,
-  Montserrat,
-  Raleway,
-  Lora,
-  Source_Code_Pro,
-  DM_Serif_Display,
-  Merriweather,
-  Josefin_Sans,
-  Libre_Baskerville,
-  Dancing_Script,
-  Crimson_Pro,
-  Bitter,
-  Philosopher,
-  Abril_Fatface,
-} from "next/font/google";
 import localFont from "next/font/local";
 
-export const playfair = Playfair_Display({
-  subsets: ["latin"],
+export const playfair = localFont({
+  src: [
+    { path: "../assets/fonts/playfair-display-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/playfair-display-latin.woff2", weight: "700" },
+  ],
   variable: "--font-playfair",
-  weight: ["400", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+export const cormorant = localFont({
+  src: [
+    { path: "../assets/fonts/cormorant-garamond-latin.woff2", weight: "300" },
+    { path: "../assets/fonts/cormorant-garamond-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/cormorant-garamond-latin.woff2", weight: "600" },
+    { path: "../assets/fonts/cormorant-garamond-latin.woff2", weight: "700" },
+  ],
   variable: "--font-cormorant",
-  weight: ["300", "400", "600", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const greatVibes = Great_Vibes({
-  subsets: ["latin"],
+export const greatVibes = localFont({
+  src: "../assets/fonts/great-vibes-latin.woff2",
   variable: "--font-great-vibes",
   weight: "400",
 });
 
-export const montserrat = Montserrat({
-  subsets: ["latin"],
+export const montserrat = localFont({
+  src: "../assets/fonts/montserrat-latin.woff2",
   variable: "--font-montserrat",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
 });
 
-export const raleway = Raleway({
-  subsets: ["latin"],
+export const raleway = localFont({
+  src: "../assets/fonts/raleway-latin.woff2",
   variable: "--font-raleway",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
 });
 
 export const cinzel = localFont({
@@ -55,70 +45,103 @@ export const cinzel = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-export const lora = Lora({
-  subsets: ["latin"],
+export const lora = localFont({
+  src: "../assets/fonts/lora-latin.woff2",
   variable: "--font-lora",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  adjustFontFallback: "Times New Roman",
 });
 
-export const sourceCodePro = Source_Code_Pro({
-  subsets: ["latin"],
+export const sourceCodePro = localFont({
+  src: "../assets/fonts/source-code-pro-latin.woff2",
   variable: "--font-source-code",
-  weight: ["400", "500", "600"],
+  weight: "400 600",
 });
 
-export const dmSerifDisplay = DM_Serif_Display({
-  subsets: ["latin"],
+export const dmSerifDisplay = localFont({
+  src: "../assets/fonts/dm-serif-display-latin.woff2",
   variable: "--font-dm-serif",
   weight: "400",
+  adjustFontFallback: "Times New Roman",
 });
 
-export const merriweather = Merriweather({
-  subsets: ["latin"],
+export const merriweather = localFont({
+  src: [
+    { path: "../assets/fonts/merriweather-latin.woff2", weight: "300" },
+    { path: "../assets/fonts/merriweather-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/merriweather-latin.woff2", weight: "700" },
+  ],
   variable: "--font-merriweather",
-  weight: ["300", "400", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const josefinSans = Josefin_Sans({
-  subsets: ["latin"],
+export const josefinSans = localFont({
+  src: [
+    { path: "../assets/fonts/josefin-sans-latin.woff2", weight: "300" },
+    { path: "../assets/fonts/josefin-sans-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/josefin-sans-latin.woff2", weight: "600" },
+    { path: "../assets/fonts/josefin-sans-latin.woff2", weight: "700" },
+  ],
   variable: "--font-josefin",
-  weight: ["300", "400", "600", "700"],
 });
 
-export const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
+export const libreBaskerville = localFont({
+  src: [
+    { path: "../assets/fonts/libre-baskerville-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/libre-baskerville-latin.woff2", weight: "700" },
+  ],
   variable: "--font-libre-baskerville",
-  weight: ["400", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const dancingScript = Dancing_Script({
-  subsets: ["latin"],
+export const dancingScript = localFont({
+  src: [
+    { path: "../assets/fonts/dancing-script-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/dancing-script-latin.woff2", weight: "700" },
+  ],
   variable: "--font-dancing-script",
-  weight: ["400", "700"],
 });
 
-export const crimsonPro = Crimson_Pro({
-  subsets: ["latin"],
+export const crimsonPro = localFont({
+  src: [
+    { path: "../assets/fonts/crimson-pro-latin.woff2", weight: "300" },
+    { path: "../assets/fonts/crimson-pro-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/crimson-pro-latin.woff2", weight: "600" },
+    { path: "../assets/fonts/crimson-pro-latin.woff2", weight: "700" },
+  ],
   variable: "--font-crimson-pro",
-  weight: ["300", "400", "600", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const bitter = Bitter({
-  subsets: ["latin"],
+export const bitter = localFont({
+  src: [
+    { path: "../assets/fonts/bitter-latin.woff2", weight: "300" },
+    { path: "../assets/fonts/bitter-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/bitter-latin.woff2", weight: "600" },
+    { path: "../assets/fonts/bitter-latin.woff2", weight: "700" },
+  ],
   variable: "--font-bitter",
-  weight: ["300", "400", "600", "700"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const philosopher = Philosopher({
-  subsets: ["latin"],
+export const philosopher = localFont({
+  src: [
+    { path: "../assets/fonts/philosopher-latin.woff2", weight: "400" },
+    { path: "../assets/fonts/philosopher-bold-latin.woff2", weight: "700" },
+  ],
   variable: "--font-philosopher",
-  weight: ["400", "700"],
 });
 
-export const abrilFatface = Abril_Fatface({
-  subsets: ["latin"],
+export const abrilFatface = localFont({
+  src: "../assets/fonts/abril-fatface-latin.woff2",
   variable: "--font-abril-fatface",
   weight: "400",
+});
+
+export const geist = localFont({
+  src: "../assets/fonts/geist-latin.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
 });
 
 export const fontVariables = [
@@ -139,4 +162,5 @@ export const fontVariables = [
   bitter.variable,
   philosopher.variable,
   abrilFatface.variable,
+  geist.variable,
 ].join(" ");
