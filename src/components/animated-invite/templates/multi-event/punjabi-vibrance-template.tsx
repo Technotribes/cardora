@@ -842,7 +842,7 @@ export default function PunjabiVibranceTemplate({ invite, isDemo }: TemplateProp
             transition={{ duration: 0.6, delay: 0.9, type: "spring", bounce: 0.35 }}
           >
             <h1
-              className="font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl"
+              className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-bold leading-tight sm:text-6xl lg:text-7xl"
               style={{ color: GOLD, textShadow: `0 0 40px ${GOLD}40, 0 2px 10px #00000060` }}
             >
               {invite.groomName}
@@ -874,7 +874,7 @@ export default function PunjabiVibranceTemplate({ invite, isDemo }: TemplateProp
             </div>
 
             <h1
-              className="font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl"
+              className="font-serif text-[length:min(3rem,var(--name-fit,3rem))] font-bold leading-tight sm:text-6xl lg:text-7xl"
               style={{ color: GOLD, textShadow: `0 0 40px ${GOLD}40, 0 2px 10px #00000060` }}
             >
               {invite.brideName}
@@ -1121,7 +1121,7 @@ export default function PunjabiVibranceTemplate({ invite, isDemo }: TemplateProp
                   ].map((unit) => (
                     <div key={unit.label} className="dhol-countdown text-center">
                       <div
-                        className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 sm:h-20 sm:w-20"
+                        className="mx-auto flex h-16 w-16 max-w-full items-center justify-center rounded-2xl border-2 sm:h-20 sm:w-20"
                         style={{
                           borderColor: `${unit.color}35`,
                           background: `linear-gradient(145deg, ${unit.color}12, #0F050F)`,
@@ -1136,7 +1136,7 @@ export default function PunjabiVibranceTemplate({ invite, isDemo }: TemplateProp
                         </span>
                       </div>
                       <span
-                        className="mt-2 block text-[10px] tracking-[0.25em] uppercase"
+                        className="whitespace-nowrap mt-2 block text-[10px] tracking-normal sm:tracking-[0.25em] uppercase"
                         style={{ color: `${unit.color}99` }}
                       >
                         {unit.label}

@@ -114,7 +114,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             <div className="flex items-center gap-4">
               <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#4A7A98]/30" />
               <p
-                className="text-[10px] tracking-[0.6em] text-[#2A4A5A]/50 uppercase"
+                className="text-[11px] tracking-[0.6em] text-[#2A4A5A]/50 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 The Wedding
@@ -145,7 +145,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
               className="mt-4 flex items-center gap-2 text-[#4A90B8]/35"
             >
               <span
-                className="text-[8px] tracking-[0.3em] uppercase"
+                className="text-[11px] tracking-[0.3em] uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Enter
@@ -253,7 +253,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             style={{ opacity: heroOpacity }}
           >
             <p
-              className="text-[9px] tracking-[0.5em] text-[#4A7A98]/50 uppercase"
+              className="text-[11px] tracking-[0.5em] text-[#4A7A98]/50 uppercase"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               {content.heading}
@@ -296,7 +296,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             </p>
             {content.verseSource && (
               <p
-                className="mt-5 text-[10px] tracking-[0.25em] text-[#4A90B8]/35 uppercase"
+                className="mt-5 text-[11px] tracking-[0.25em] text-[#4A90B8]/35 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {content.verseSource}
@@ -307,7 +307,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                 {content.families.map((family) => (
                   <div key={family.side}>
                     <p
-                      className="text-[9px] tracking-[0.3em] text-[#4A90B8]/45 uppercase"
+                      className="text-[11px] tracking-[0.3em] text-[#4A90B8]/45 uppercase"
                       style={{ fontFamily: "var(--font-montserrat)" }}
                     >
                       {family.side}&apos;s Family
@@ -338,7 +338,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             <div className="mx-auto max-w-md">
               <div className="mb-8 text-center">
                 <p
-                  className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+                  className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   Our Journey
@@ -352,7 +352,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                     key={i}
                     aria-label={`Story ${i + 1}`}
                     onClick={() => setCurrentStoryStep(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${i === currentStoryStep ? "w-6 bg-[#4A90B8]/50" : "w-1.5 bg-[#4A90B8]/15 hover:bg-[#4A90B8]/25"}`}
+                    className={`relative h-1.5 rounded-full before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] transition-all duration-300 ${i === currentStoryStep ? "w-6 bg-[#4A90B8]/50" : "w-1.5 bg-[#4A90B8]/15 hover:bg-[#4A90B8]/25"}`}
                   />
                 ))}
               </div>
@@ -367,7 +367,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                   className="rounded-2xl border border-[#4A90B8]/8 bg-white/40 p-8 text-center backdrop-blur-sm"
                 >
                   <p
-                    className="text-[10px] font-bold text-[#4A90B8]/45"
+                    className="text-[11px] font-bold text-[#4A90B8]/45"
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     {chapter?.year}
@@ -393,7 +393,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                   onClick={() =>
                     setCurrentStoryStep(Math.max(0, currentStoryStep - 1))
                   }
-                  className={`text-[10px] tracking-[0.15em] text-[#4A90B8]/40 uppercase transition-opacity ${currentStoryStep === 0 ? "opacity-0" : "hover:text-[#4A90B8]/60"}`}
+                  className={`-m-3 p-3 text-[11px] tracking-[0.15em] text-[#4A90B8]/70 uppercase transition-opacity ${currentStoryStep === 0 ? "opacity-0" : "hover:text-[#4A90B8]/60"}`}
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   ← Previous
@@ -405,7 +405,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                       Math.min(chapters.length - 1, currentStoryStep + 1),
                     )
                   }
-                  className={`text-[10px] tracking-[0.15em] text-[#4A90B8]/40 uppercase transition-opacity ${currentStoryStep === chapters.length - 1 ? "opacity-0" : "hover:text-[#4A90B8]/60"}`}
+                  className={`-m-3 p-3 text-[11px] tracking-[0.15em] text-[#4A90B8]/70 uppercase transition-opacity ${currentStoryStep === chapters.length - 1 ? "opacity-0" : "hover:text-[#4A90B8]/60"}`}
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   Next →
@@ -420,7 +420,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             <div className="mx-auto max-w-lg">
               <div className="mb-8 text-center">
                 <p
-                  className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+                  className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
                   style={{ fontFamily: "var(--font-montserrat)" }}
                 >
                   The Day
@@ -439,7 +439,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                   <button
                     key={`${ev.name}-${i}`}
                     onClick={() => setActiveEventIndex(i)}
-                    className={`flex-1 shrink-0 rounded-full px-3 py-2 text-[9px] font-medium tracking-[0.1em] whitespace-nowrap uppercase transition-all ${i === activeEventIndex ? "bg-[#4A90B8]/12 text-[#1A3A4A]/70 shadow-sm" : "text-[#2A4A5A]/35 hover:text-[#2A4A5A]/50"}`}
+                    className={`flex-1 shrink-0 rounded-full px-3 py-2 text-[11px] font-medium tracking-[0.1em] whitespace-nowrap uppercase transition-all ${i === activeEventIndex ? "bg-[#4A90B8]/12 text-[#1A3A4A]/70 shadow-sm" : "text-[#2A4A5A]/35 hover:text-[#2A4A5A]/50"}`}
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     {ev.name}
@@ -513,7 +513,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
           >
             <div className="mx-auto max-w-md text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 What to Wear
@@ -543,7 +543,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
           <section className="px-6 py-20">
             <div className="mx-auto max-w-md text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Good to Know
@@ -591,7 +591,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
             </svg>
             <div className="relative mx-auto max-w-md text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#4A90B8]/45 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#4A90B8]/45 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 The Venue
@@ -632,7 +632,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
           <section className="px-6 py-24">
             <div className="mx-auto max-w-2xl text-center">
               <p
-                className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+                className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
                 style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 Moments
@@ -663,7 +663,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
                     </svg>
                   </div>
                   <p
-                    className="text-[9px] tracking-[0.3em] text-[#2A4A5A]/40 uppercase"
+                    className="text-[11px] tracking-[0.3em] text-[#2A4A5A]/40 uppercase"
                     style={{ fontFamily: "var(--font-montserrat)" }}
                   >
                     Tap to View Gallery
@@ -748,7 +748,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
         >
           <div className="mx-auto max-w-md text-center">
             <p
-              className="text-[9px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
+              className="text-[11px] tracking-[0.4em] text-[#4A90B8]/40 uppercase"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               We hope to see you
@@ -794,7 +794,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
               {content.names}
             </h3>
             <p
-              className="mt-1 text-[10px] text-[#4A90B8]/35"
+              className="mt-1 text-[11px] text-[#4A90B8]/35"
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               {[content.dateLabel, content.hashtag].filter(Boolean).join(" · ")}
@@ -802,7 +802,7 @@ export default function AzureVowsTemplate({ invite }: TemplateProps) {
           </div>
         </motion.section>
 
-        <CardoraWatermark className="border-t border-[#4A90B8]/6 px-6 py-6 text-center text-[9px] text-[#4A90B8]/20" />
+        <CardoraWatermark className="border-t border-[#4A90B8]/6 px-6 py-6 text-center text-[11px] text-[#4A90B8]/20" />
 
         <button
           aria-label={isMusicPlaying ? "Pause music" : "Play music"}

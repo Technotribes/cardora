@@ -713,7 +713,7 @@ export default function RoyalRajputTemplate({ invite, isDemo }: TemplateProps) {
               transition={{ duration: 1, delay: 1.2 }}
             >
               <h1
-                className="gold-shimmer bg-gradient-to-r from-[#FFD700] via-[#FFF8E7] to-[#FFD700] bg-[length:200%_100%] bg-clip-text font-serif text-6xl font-light leading-tight text-transparent sm:text-7xl lg:text-8xl"
+                className="gold-shimmer bg-gradient-to-r from-[#FFD700] via-[#FFF8E7] to-[#FFD700] bg-[length:200%_100%] bg-clip-text font-serif text-[length:min(3.75rem,var(--name-fit,3.75rem))] font-light leading-tight text-transparent sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))] lg:text-8xl"
               >
                 {invite.groomName}
               </h1>
@@ -742,7 +742,7 @@ export default function RoyalRajputTemplate({ invite, isDemo }: TemplateProps) {
               </div>
 
               <h1
-                className="gold-shimmer bg-gradient-to-r from-[#FFD700] via-[#FFF8E7] to-[#FFD700] bg-[length:200%_100%] bg-clip-text font-serif text-6xl font-light leading-tight text-transparent sm:text-7xl lg:text-8xl"
+                className="gold-shimmer bg-gradient-to-r from-[#FFD700] via-[#FFF8E7] to-[#FFD700] bg-[length:200%_100%] bg-clip-text font-serif text-[length:min(3.75rem,var(--name-fit,3.75rem))] font-light leading-tight text-transparent sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))] lg:text-8xl"
               >
                 {invite.brideName}
               </h1>
@@ -952,13 +952,13 @@ export default function RoyalRajputTemplate({ invite, isDemo }: TemplateProps) {
                   { label: "Seconds", value: countdown.seconds },
                 ].map((unit) => (
                   <div key={unit.label} className="royal-countdown text-center">
-                    <div className="relative mx-auto flex h-18 w-18 items-center justify-center rounded-xl border border-[#FFD700]/20 bg-[#2A0A0A]/70 sm:h-24 sm:w-24">
+                    <div className="relative mx-auto flex h-18 w-18 max-w-full items-center justify-center rounded-xl border border-[#FFD700]/20 bg-[#2A0A0A]/70 sm:h-24 sm:w-24">
                       <StampBorderRect />
-                      <span className="relative z-10 font-serif text-3xl font-bold text-[#FFD700] sm:text-4xl">
+                      <span className="relative z-10 font-serif text-2xl min-[400px]:text-3xl font-bold text-[#FFD700] sm:text-4xl">
                         {String(unit.value).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="mt-3 block text-[10px] tracking-[0.25em] text-[#FFF8E7]/50 uppercase sm:text-xs">
+                    <span className="whitespace-nowrap mt-3 block text-[10px] tracking-normal sm:tracking-[0.25em] text-[#FFF8E7]/50 uppercase sm:text-xs">
                       {unit.label}
                     </span>
                   </div>

@@ -57,7 +57,7 @@ export function TemplateSelectionModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
+      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Choose a Template</DialogTitle>
         </DialogHeader>
@@ -138,7 +138,7 @@ export function TemplateSelectionModal({
         </div>
 
         {/* Selected info + action */}
-        <div className="flex items-center justify-between border-t pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="text-sm">
             {selected ? (
               <>

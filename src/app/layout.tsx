@@ -2,7 +2,6 @@ import "@/styles/globals.css";
 
 import { type Metadata } from "next";
 import Script from "next/script";
-import { Geist } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { QueryProvider } from "@/providers/query-provider";
 
@@ -18,16 +17,11 @@ export const metadata: Metadata = {
   ],
 };
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={platform.locale} data-scroll-behavior="smooth" className={`${geist.variable} ${fontVariables}`} suppressHydrationWarning>
+    <html lang={platform.locale} data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <head>
         <Script
           async

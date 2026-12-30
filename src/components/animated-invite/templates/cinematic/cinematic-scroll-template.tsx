@@ -112,7 +112,7 @@ function GlowNumber({ value, label }: { value: number; label: string }) {
           <div className="h-16 w-16 rounded-full bg-[#C0C0C0]/5 blur-xl" />
         </div>
         <span
-          className="relative font-serif text-6xl font-light tracking-tight sm:text-7xl lg:text-8xl"
+          className="relative font-serif text-[clamp(1.75rem,11vw,3.75rem)] font-light tracking-tight sm:text-7xl lg:text-8xl"
           style={{
             color: "#C0C0C0",
             textShadow:
@@ -122,7 +122,7 @@ function GlowNumber({ value, label }: { value: number; label: string }) {
           {String(value).padStart(2, "0")}
         </span>
       </div>
-      <span className="mt-4 text-[10px] font-light uppercase tracking-[0.4em] text-[#C0C0C0]/50">
+      <span className="mt-4 text-[10px] font-light uppercase tracking-[0.1em] sm:tracking-[0.4em] text-[#C0C0C0]/50">
         {label}
       </span>
     </div>
@@ -446,7 +446,7 @@ export default function CinematicScrollTemplate({
             splitBy="letter"
             as="h1"
             trigger="inView"
-            className="justify-center font-serif text-7xl font-light leading-[0.9] text-white sm:text-8xl lg:text-9xl"
+            className="justify-center font-serif text-[length:min(4.5rem,var(--name-fit,4.5rem))] font-light leading-[0.9] text-white sm:text-[length:min(6rem,var(--name-fit,6rem))] lg:text-[length:min(8rem,var(--name-fit,8rem))]"
           />
 
           <motion.div
@@ -471,7 +471,7 @@ export default function CinematicScrollTemplate({
             splitBy="letter"
             as="h1"
             trigger="inView"
-            className="justify-center font-serif text-7xl font-light leading-[0.9] text-white sm:text-8xl lg:text-9xl"
+            className="justify-center font-serif text-[length:min(4.5rem,var(--name-fit,4.5rem))] font-light leading-[0.9] text-white sm:text-[length:min(6rem,var(--name-fit,6rem))] lg:text-[length:min(8rem,var(--name-fit,8rem))]"
           />
 
           {invite.weddingDate && (
@@ -766,22 +766,22 @@ export default function CinematicScrollTemplate({
           {/* Large glowing countdown numbers */}
           {invite.weddingDate && (
             <ImmersiveReveal delay={0.3}>
-              <div className="flex items-start justify-center gap-4 sm:gap-8 lg:gap-12">
+              <div className="flex items-start justify-center gap-2 sm:gap-8 lg:gap-12">
                 <GlowNumber value={countdown.days} label="Days" />
                 <span
-                  className="mt-4 font-serif text-4xl font-light text-[#C0C0C0]/20 sm:text-5xl"
+                  className="mt-1 font-serif text-2xl font-light text-[#C0C0C0]/20 sm:mt-4 sm:text-5xl"
                 >
                   :
                 </span>
                 <GlowNumber value={countdown.hours} label="Hours" />
                 <span
-                  className="mt-4 font-serif text-4xl font-light text-[#C0C0C0]/20 sm:text-5xl"
+                  className="mt-1 font-serif text-2xl font-light text-[#C0C0C0]/20 sm:mt-4 sm:text-5xl"
                 >
                   :
                 </span>
                 <GlowNumber value={countdown.minutes} label="Minutes" />
                 <span
-                  className="mt-4 font-serif text-4xl font-light text-[#C0C0C0]/20 sm:text-5xl"
+                  className="mt-1 font-serif text-2xl font-light text-[#C0C0C0]/20 sm:mt-4 sm:text-5xl"
                 >
                   :
                 </span>

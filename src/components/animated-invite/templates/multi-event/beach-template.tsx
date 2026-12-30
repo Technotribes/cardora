@@ -343,7 +343,7 @@ export default function BeachTemplate({ invite, isDemo }: TemplateProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-5xl leading-tight font-light tracking-wide text-[#f4e4bc] sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem))] leading-tight font-light tracking-wide text-[#f4e4bc] sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.groomName}
           </motion.h1>
@@ -363,7 +363,7 @@ export default function BeachTemplate({ invite, isDemo }: TemplateProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-5xl leading-tight font-light tracking-wide text-[#f4e4bc] sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem))] leading-tight font-light tracking-wide text-[#f4e4bc] sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.brideName}
           </motion.h1>
@@ -596,12 +596,12 @@ export default function BeachTemplate({ invite, isDemo }: TemplateProps) {
               ] as const
             ).map((unit) => (
               <div key={unit.label} className="flex flex-col items-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-[#FF7F50]/30 bg-[#2d5a87]/60 shadow-lg sm:h-24 sm:w-24">
+                <div className="flex h-20 w-20 max-w-full items-center justify-center rounded-xl border border-[#FF7F50]/30 bg-[#2d5a87]/60 shadow-lg sm:h-24 sm:w-24">
                   <span className="text-3xl font-light text-[#f4e4bc] sm:text-4xl">
                     {String(unit.value).padStart(2, "0")}
                   </span>
                 </div>
-                <span className="mt-2 text-xs tracking-wider text-[#f4e4bc]/60 uppercase">
+                <span className="whitespace-nowrap mt-2 text-[10px] sm:text-xs tracking-normal sm:tracking-wider text-[#f4e4bc]/60 uppercase">
                   {unit.label}
                 </span>
               </div>
@@ -665,7 +665,7 @@ export default function BeachTemplate({ invite, isDemo }: TemplateProps) {
             <Button
               variant="outline"
               size="lg"
-              className="flex-1 border-[#f4e4bc]/30 text-[#f4e4bc] hover:bg-[#f4e4bc]/10"
+              className="bg-transparent flex-1 border-[#f4e4bc]/30 text-[#f4e4bc] hover:bg-[#f4e4bc]/10"
               onClick={() => void handleShare()}
             >
               <Share2 className="mr-2 h-4 w-4" /> Share
@@ -673,7 +673,7 @@ export default function BeachTemplate({ invite, isDemo }: TemplateProps) {
             <Button
               variant="outline"
               size="lg"
-              className="border-[#f4e4bc]/30 text-[#f4e4bc] hover:bg-[#f4e4bc]/10"
+              className="bg-transparent border-[#f4e4bc]/30 text-[#f4e4bc] hover:bg-[#f4e4bc]/10"
               onClick={() => {
                 void fetch("/api/download/invite", { method: "POST" }).then((r) => {
                   if (r.ok) toast.success("Invite saved to gallery");

@@ -741,7 +741,7 @@ export default function CathedralGrandeurTemplate({ invite, isDemo }: TemplatePr
           )}
 
           {/* Couple names with cathedral-echo bounce */}
-          <h1 className="hero-name text-5xl leading-tight font-light tracking-widest text-[#C5A55A] opacity-0 sm:text-7xl">
+          <h1 className="hero-name text-[length:min(3rem,var(--name-fit,3rem)*0.88)] leading-tight font-light tracking-widest text-[#C5A55A] opacity-0 sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]">
             {invite.groomName}
           </h1>
 
@@ -756,7 +756,7 @@ export default function CathedralGrandeurTemplate({ invite, isDemo }: TemplatePr
             <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#C5A55A]/40" />
           </motion.div>
 
-          <h1 className="hero-name text-5xl leading-tight font-light tracking-widest text-[#C5A55A] opacity-0 sm:text-7xl">
+          <h1 className="hero-name text-[length:min(3rem,var(--name-fit,3rem)*0.88)] leading-tight font-light tracking-widest text-[#C5A55A] opacity-0 sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]">
             {invite.brideName}
           </h1>
 
@@ -1020,7 +1020,7 @@ export default function CathedralGrandeurTemplate({ invite, isDemo }: TemplatePr
                     {String(unit.value).padStart(2, "0")}
                   </span>
                 </div>
-                <span className="mt-2 text-[10px] tracking-[0.2em] text-[#C5A55A]/40 uppercase sm:text-xs">
+                <span className="whitespace-nowrap mt-2 text-[10px] tracking-normal sm:tracking-[0.2em] text-[#C5A55A]/40 uppercase sm:text-xs">
                   {unit.label}
                 </span>
               </div>
@@ -1090,7 +1090,7 @@ export default function CathedralGrandeurTemplate({ invite, isDemo }: TemplatePr
             <Button
               variant="outline"
               size="lg"
-              className="flex-1 border-[#C5A55A]/30 text-[#C5A55A] hover:bg-[#C5A55A]/10"
+              className="bg-transparent flex-1 border-[#C5A55A]/30 text-[#C5A55A] hover:bg-[#C5A55A]/10"
               onClick={() => void handleShare()}
             >
               <Share2 className="mr-2 h-4 w-4" /> Share
@@ -1098,7 +1098,7 @@ export default function CathedralGrandeurTemplate({ invite, isDemo }: TemplatePr
             <Button
               variant="outline"
               size="lg"
-              className="border-[#C5A55A]/30 text-[#C5A55A] hover:bg-[#C5A55A]/10"
+              className="bg-transparent border-[#C5A55A]/30 text-[#C5A55A] hover:bg-[#C5A55A]/10"
               onClick={() => {
                 void fetch("/api/download/invite", { method: "POST" }).then((r) => {
                   if (r.ok) toast.success("Invite saved to gallery");

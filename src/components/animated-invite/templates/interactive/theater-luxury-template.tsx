@@ -232,7 +232,7 @@ function ScratchCircle({
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") handleClick();
         }}
-        className="relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-full transition-shadow duration-300 hover:shadow-lg sm:h-28 sm:w-28"
+        className="relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-full min-[400px]:h-24 min-[400px]:w-24 transition-shadow duration-300 hover:shadow-lg sm:h-28 sm:w-28"
         style={{
           border: "2px solid #DAA520",
           boxShadow: isRevealed
@@ -283,7 +283,7 @@ function ScratchCircle({
 
       {!isRevealed && (
         <motion.p
-          className="text-[9px] tracking-wider uppercase"
+          className="text-[10px] tracking-wider uppercase"
           style={{ color: "#DAA52080" }}
           animate={{ opacity: [0.3, 0.8, 0.3] }}
           transition={{ duration: 2, repeat: Infinity }}
@@ -602,7 +602,7 @@ export default function TheaterLuxuryTemplate({
               transition={{ delay: 0.6, duration: 0.7 }}
             >
               <h1
-                className="font-serif text-5xl font-light sm:text-6xl lg:text-7xl"
+                className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light sm:text-6xl lg:text-7xl"
                 style={{
                   color: "#FFD700",
                   textShadow: "0 2px 20px rgba(218,165,32,0.3)",
@@ -637,7 +637,7 @@ export default function TheaterLuxuryTemplate({
               </div>
 
               <h1
-                className="font-serif text-5xl font-light sm:text-6xl lg:text-7xl"
+                className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light sm:text-6xl lg:text-7xl"
                 style={{
                   color: "#FFD700",
                   textShadow: "0 2px 20px rgba(218,165,32,0.3)",
@@ -678,7 +678,7 @@ export default function TheaterLuxuryTemplate({
               Scratch to reveal the wedding date
             </p>
 
-            <div className="flex items-center justify-center gap-6 sm:gap-10">
+            <div className="flex items-center justify-center gap-4 sm:gap-10">
               <ScratchCircle
                 label="Day"
                 value={dateParts.day}
@@ -761,7 +761,7 @@ export default function TheaterLuxuryTemplate({
                     {item.value}
                   </div>
                   <p
-                    className="mt-2 text-[10px] font-medium tracking-[0.15em] uppercase"
+                    className="whitespace-nowrap mt-2 text-[10px] font-medium tracking-normal sm:tracking-[0.15em] uppercase"
                     style={{ color: "#B8860B" }}
                   >
                     {item.label}

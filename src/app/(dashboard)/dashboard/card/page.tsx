@@ -437,11 +437,11 @@ function CardEditorView({
   return (
     <div className="space-y-8">
       {/* Back + Header */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Cards
         </Button>
-        <div>
+        <div className="min-w-0 max-sm:order-last max-sm:basis-full">
           <h2 className="text-xl font-semibold">
             {cardData?.name ?? cardData?.slug ?? "Edit Card"}
           </h2>

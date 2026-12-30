@@ -526,7 +526,7 @@ export default function MotionVideoTemplate({
                   transition={{ delay: 0.5, duration: 0.7 }}
                 >
                   <h1
-                    className="font-serif text-5xl font-light sm:text-6xl lg:text-7xl"
+                    className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light sm:text-6xl lg:text-7xl"
                     style={{ color: "#4A3728" }}
                   >
                     {invite.groomName}
@@ -549,7 +549,7 @@ export default function MotionVideoTemplate({
                   </div>
 
                   <h1
-                    className="font-serif text-5xl font-light sm:text-6xl lg:text-7xl"
+                    className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light sm:text-6xl lg:text-7xl"
                     style={{ color: "#4A3728" }}
                   >
                     {invite.brideName}
@@ -640,7 +640,7 @@ export default function MotionVideoTemplate({
                           {item.value}
                         </div>
                         <p
-                          className="mt-1 text-[10px] tracking-wider uppercase"
+                          className="whitespace-nowrap mt-1 text-[10px] tracking-normal sm:tracking-wider uppercase"
                           style={{ color: "#8B6914" }}
                         >
                           {item.label}

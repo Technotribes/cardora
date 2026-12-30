@@ -895,7 +895,7 @@ export default function GardenBlessingTemplate({ invite, isDemo }: TemplateProps
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.9 }}
-            className="text-5xl leading-tight font-light tracking-wide text-[#2D3B2D] sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem))] leading-tight font-light tracking-wide text-[#2D3B2D] sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.groomName}
           </motion.h1>
@@ -917,7 +917,7 @@ export default function GardenBlessingTemplate({ invite, isDemo }: TemplateProps
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.9 }}
-            className="text-5xl leading-tight font-light tracking-wide text-[#2D3B2D] sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem))] leading-tight font-light tracking-wide text-[#2D3B2D] sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.brideName}
           </motion.h1>
@@ -1189,12 +1189,12 @@ export default function GardenBlessingTemplate({ invite, isDemo }: TemplateProps
                 </div>
 
                 {/* Countdown box */}
-                <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#4A7C59]/25 bg-[#3A5035]/60 shadow-lg backdrop-blur-sm sm:h-24 sm:w-24">
+                <div className="relative z-10 flex h-20 w-20 max-w-full items-center justify-center rounded-2xl border border-[#4A7C59]/25 bg-[#3A5035]/60 shadow-lg backdrop-blur-sm sm:h-24 sm:w-24">
                   <span className="countdown-number text-3xl font-light text-[#F5F8F0] sm:text-4xl">
                     {String(unit.value).padStart(2, "0")}
                   </span>
                 </div>
-                <span className="mt-3 text-xs tracking-[0.15em] text-[#F5F8F0]/45 uppercase">
+                <span className="whitespace-nowrap mt-3 text-[10px] sm:text-xs tracking-normal sm:tracking-[0.15em] text-[#F5F8F0]/45 uppercase">
                   {unit.label}
                 </span>
               </div>
@@ -1259,7 +1259,7 @@ export default function GardenBlessingTemplate({ invite, isDemo }: TemplateProps
             <Button
               variant="outline"
               size="lg"
-              className="flex-1 border-[#4A7C59]/25 text-[#2D3B2D] hover:bg-[#4A7C59]/8"
+              className="bg-transparent flex-1 border-[#4A7C59]/25 text-[#2D3B2D] hover:bg-[#4A7C59]/8"
               onClick={() => void handleShare()}
             >
               <Share2 className="mr-2 h-4 w-4" /> Share
@@ -1267,7 +1267,7 @@ export default function GardenBlessingTemplate({ invite, isDemo }: TemplateProps
             <Button
               variant="outline"
               size="lg"
-              className="border-[#4A7C59]/25 text-[#2D3B2D] hover:bg-[#4A7C59]/8"
+              className="bg-transparent border-[#4A7C59]/25 text-[#2D3B2D] hover:bg-[#4A7C59]/8"
               onClick={() => {
                 void fetch("/api/download/invite", { method: "POST" }).then(
                   (r) => {

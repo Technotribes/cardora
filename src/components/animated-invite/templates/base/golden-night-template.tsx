@@ -352,7 +352,7 @@ export default function GoldenNightTemplate({
             splitBy="letter"
             as="h1"
             trigger="inView"
-            className="justify-center text-center text-5xl font-light tracking-wide sm:text-7xl"
+            className="justify-center text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light tracking-wide sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           />
         </div>
 
@@ -377,7 +377,7 @@ export default function GoldenNightTemplate({
             splitBy="letter"
             as="h1"
             trigger="inView"
-            className="justify-center text-center text-5xl font-light tracking-wide sm:text-7xl"
+            className="justify-center text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light tracking-wide sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           />
         </div>
 
@@ -707,7 +707,7 @@ export default function GoldenNightTemplate({
                     >
                       {String(item.value).padStart(2, "0")}
                     </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-white/30">
+                    <p className="whitespace-nowrap mt-1 text-[10px] uppercase tracking-normal sm:tracking-[0.15em] text-white/30">
                       {item.label}
                     </p>
                   </motion.div>

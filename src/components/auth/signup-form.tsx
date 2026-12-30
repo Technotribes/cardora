@@ -169,8 +169,8 @@ export function SignupForm({ callbackUrl }: { callbackUrl?: string } = {}) {
               />
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#C8C4BE] transition-colors hover:text-[#8B8580] dark:text-[#504840] dark:hover:text-[#A09888]"
+                onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute top-1/2 right-0.5 -translate-y-1/2 p-2.5 text-[#C8C4BE] transition-colors hover:text-[#8B8580] dark:text-[#504840] dark:hover:text-[#A09888]"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>

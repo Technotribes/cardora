@@ -95,7 +95,7 @@ export function RsvpTable({ rsvps }: RsvpTableProps) {
             };
             return (
               <TableRow key={r.id}>
-                <TableCell className="font-medium">{r.guestName}</TableCell>
+                <TableCell className="min-w-36 font-medium break-words whitespace-normal">{r.guestName}</TableCell>
                 <TableCell className="text-xs">{r.guestEmail ?? "-"}</TableCell>
                 <TableCell>
                   <Badge variant={badge.variant}>{badge.label}</Badge>

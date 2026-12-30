@@ -371,7 +371,7 @@ export function MaisonBlancheExperience() {
             <div className="mt-4 flex justify-center gap-2">
               {[0, 1, 2].map(i => (
                 <button key={i} onClick={() => setActivePortfolio(i)}
-                  className={`h-1.5 rounded-full transition-all ${activePortfolio % 3 === i ? "w-5 bg-[#2A2828]/25" : "w-1.5 bg-[#2A2828]/8"}`} />
+                  className={`relative h-1.5 rounded-full before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] transition-all ${activePortfolio % 3 === i ? "w-5 bg-[#2A2828]/25" : "w-1.5 bg-[#2A2828]/8"}`} />
               ))}
             </div>
           </div>

@@ -9,6 +9,7 @@ import { AzureVowsExperience } from "@/components/landing/azure-vows-experience"
 import { WhisperedVowsExperience } from "@/components/landing/whispered-vows-experience";
 import { JardinEternelExperience } from "@/components/landing/jardin-eternel-experience";
 import { RoyalDarbarExperience } from "@/components/landing/royal-darbar-experience";
+import { KamalBaghExperience } from "@/components/landing/kamal-bagh-experience";
 import { NoirAtelierExperience } from "@/components/landing/noir-atelier-experience";
 import { MaisonBlancheExperience } from "@/components/landing/maison-blanche-experience";
 import { LumiereInsightsExperience } from "@/components/landing/lumiere-insights-experience";
@@ -18,6 +19,7 @@ import { ChateauDuNordExperience, TheCosmopolitanExperience } from "@/components
 const LIVE_PREVIEWS: Record<string, ComponentType> = {
   "jardin-eternel": JardinEternelExperience,
   "the-royal-darbar": RoyalDarbarExperience,
+  "kamal-bagh": KamalBaghExperience,
   "the-maharani": MaharaniExperience,
   "azure-vows": AzureVowsExperience,
   "whispered-vows": WhisperedVowsExperience,

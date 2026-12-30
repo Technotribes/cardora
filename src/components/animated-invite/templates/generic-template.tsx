@@ -64,13 +64,13 @@ export default function GenericTemplate({ invite, isDemo }: TemplateProps) {
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }}>
-            <h1 className="font-serif text-5xl font-light text-gray-800 dark:text-gray-100 sm:text-6xl">{invite.groomName}</h1>
+            <h1 className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light text-gray-800 dark:text-gray-100 sm:text-6xl">{invite.groomName}</h1>
             <div className="my-3 flex items-center justify-center gap-4">
               <div className="h-px w-16 bg-rose-300" />
               <Heart className="h-5 w-5 text-rose-400" />
               <div className="h-px w-16 bg-rose-300" />
             </div>
-            <h1 className="font-serif text-5xl font-light text-gray-800 dark:text-gray-100 sm:text-6xl">{invite.brideName}</h1>
+            <h1 className="font-serif leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-light text-gray-800 dark:text-gray-100 sm:text-6xl">{invite.brideName}</h1>
           </motion.div>
 
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-4 text-lg text-rose-500">

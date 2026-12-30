@@ -426,7 +426,7 @@ export default function CityTemplate({ invite, isDemo }: TemplateProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.9 }}
-            className="text-5xl leading-tight font-extralight tracking-widest text-white uppercase sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem)*0.78)] leading-tight font-extralight tracking-widest text-white uppercase sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.groomName}
           </motion.h1>
@@ -444,7 +444,7 @@ export default function CityTemplate({ invite, isDemo }: TemplateProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.9 }}
-            className="text-5xl leading-tight font-extralight tracking-widest text-white uppercase sm:text-7xl"
+            className="text-[length:min(3rem,var(--name-fit,3rem)*0.78)] leading-tight font-extralight tracking-widest text-white uppercase sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           >
             {invite.brideName}
           </motion.h1>
@@ -675,14 +675,14 @@ export default function CityTemplate({ invite, isDemo }: TemplateProps) {
               ] as const
             ).map((unit) => (
               <div key={unit.label} className="countdown-block flex flex-col items-center">
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-lg border border-white/10 bg-white/5 shadow-lg backdrop-blur-sm sm:h-24 sm:w-24">
+                <div className="relative flex h-20 w-20 max-w-full items-center justify-center rounded-lg border border-white/10 bg-white/5 shadow-lg backdrop-blur-sm sm:h-24 sm:w-24">
                   {/* Neon top edge */}
                   <div className="absolute top-0 right-2 left-2 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/40 to-transparent" />
                   <span className="text-3xl font-extralight text-white sm:text-4xl">
                     {String(unit.value).padStart(2, "0")}
                   </span>
                 </div>
-                <span className="mt-2 text-[10px] font-medium tracking-[0.2em] text-[#00D4FF]/50 uppercase">
+                <span className="whitespace-nowrap mt-2 text-[10px] font-medium tracking-normal sm:tracking-[0.2em] text-[#00D4FF]/50 uppercase">
                   {unit.label}
                 </span>
               </div>
@@ -745,7 +745,7 @@ export default function CityTemplate({ invite, isDemo }: TemplateProps) {
             <Button
               variant="outline"
               size="lg"
-              className="flex-1 border-white/20 text-white hover:bg-white/10"
+              className="bg-transparent flex-1 border-white/20 text-white hover:bg-white/10"
               onClick={() => void handleShare()}
             >
               <Share2 className="mr-2 h-4 w-4" /> Share
@@ -753,7 +753,7 @@ export default function CityTemplate({ invite, isDemo }: TemplateProps) {
             <Button
               variant="outline"
               size="lg"
-              className="border-white/20 text-white hover:bg-white/10"
+              className="bg-transparent border-white/20 text-white hover:bg-white/10"
               onClick={() => {
                 void fetch("/api/download/invite", { method: "POST" }).then((r) => {
                   if (r.ok) toast.success("Invite saved to gallery");

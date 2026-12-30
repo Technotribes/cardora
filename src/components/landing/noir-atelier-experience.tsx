@@ -306,7 +306,7 @@ export function NoirAtelierExperience() {
             <div className="mb-5 flex justify-center gap-2">
               {[0, 1, 2].map(i => (
                 <button key={i} onClick={() => setActiveTestimonial(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === activeTestimonial ? "w-5 bg-[#C6A85A]/40" : "w-1.5 bg-[#C6A85A]/12"}`} />
+                  className={`relative h-1.5 rounded-full before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] transition-all ${i === activeTestimonial ? "w-5 bg-[#C6A85A]/40" : "w-1.5 bg-[#C6A85A]/12"}`} />
               ))}
             </div>
 

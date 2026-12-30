@@ -297,14 +297,16 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
   const showCinematicFields =
     templateCategory === "cinematic" || templateCategory === "interactive";
   const showExtraDataFields = showMultiEventFields;
-  const isRoyalDarbar = selectedTemplateId === "the-royal-darbar";
+  const hasRoyalFields =
+    selectedTemplateId === "the-royal-darbar" ||
+    selectedTemplateId === "kamal-bagh";
   const isJardinEternel = selectedTemplateId === "jardin-eternel";
   const storyWording = getStoryWording(selectedTemplateId);
   const showStoryFields = storyWording !== undefined;
   const showGalleryField =
-    isRoyalDarbar || showStoryFields || (isAdmin && !isJardinEternel);
+    hasRoyalFields || showStoryFields || (isAdmin && !isJardinEternel);
   const showKeepsakeFields =
-    isJardinEternel || isRoyalDarbar || showStoryFields;
+    isJardinEternel || hasRoyalFields || showStoryFields;
 
   const filtered = filterTemplates(category);
 
@@ -479,7 +481,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
           </div>
 
           {/* Template grid */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {filtered.map((template, i) => (
               <motion.div
                 key={template.id}
@@ -488,7 +490,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 transition={{ delay: i * 0.03 }}
                 whileHover={{ scale: 1.02 }}
                 className={cn(
-                  "relative cursor-pointer rounded-xl border-2 p-4 text-left transition-all",
+                  "relative cursor-pointer min-w-0 rounded-xl border-2 p-3 text-left sm:p-4 transition-all",
                   selectedTemplateId === template.id
                     ? "border-primary ring-primary/20 ring-2"
                     : "border-muted hover:border-muted-foreground/30",
@@ -502,7 +504,7 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {template.features.slice(0, 2).map((f) => (
-                    <Badge key={f} variant="secondary" className="text-[10px]">
+                    <Badge key={f} variant="secondary" className="max-w-full shrink text-[10px] whitespace-normal">
                       {f}
                     </Badge>
                   ))}
@@ -513,9 +515,9 @@ export function AnimatedInviteEditor({ inviteId, initialTemplateId, onSaved }: A
                     e.stopPropagation();
                     setPreviewTemplateId(template.id);
                   }}
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-muted/80 px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-muted/80 px-1 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
-                  <Eye className="h-3 w-3" />
+                  <Eye className="h-3 w-3 shrink-0" />
                   Preview Demo
                 </button>
                 {selectedTemplateId === template.id && (

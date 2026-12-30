@@ -22,6 +22,21 @@ export function FlippableCard({
   const [showTooltip, setShowTooltip] = useState(true);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const fit = () => {
+      if (frame.clientWidth > 0)
+        setScale(Math.min(1, frame.clientWidth / width));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [width]);
 
   // Hide tooltip after 3 seconds
   useEffect(() => {
@@ -51,115 +66,122 @@ export function FlippableCard({
 
   return (
     <div
-      ref={containerRef}
+      ref={frameRef}
       className={className}
-      style={{
-        perspective: 1000,
-        width,
-        height,
-        cursor: "pointer",
-        position: "relative",
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onClick={handleClick}
+      style={{ width: "100%", maxWidth: width, height: height * scale }}
     >
-      {/* Tooltip */}
-      <AnimatePresence>
-        {showTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.3 }}
-            style={{
-              position: "absolute",
-              top: -32,
-              left: "50%",
-              transform: "translateX(-50%)",
-              zIndex: 50,
-              whiteSpace: "nowrap",
-              pointerEvents: "none",
-            }}
-          >
-            <span
+      <div
+        ref={containerRef}
+        style={{
+          perspective: 1000,
+          width,
+          height,
+          cursor: "pointer",
+          position: "relative",
+          transform: scale < 1 ? `scale(${scale})` : undefined,
+          transformOrigin: "top left",
+        }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={handleClick}
+      >
+        {/* Tooltip */}
+        <AnimatePresence>
+          {showTooltip && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.3 }}
               style={{
-                display: "inline-block",
-                padding: "4px 10px",
-                borderRadius: 6,
-                backgroundColor: "rgba(0,0,0,0.75)",
-                color: "#fff",
-                fontSize: 11,
-                fontWeight: 500,
-                letterSpacing: "0.02em",
+                position: "absolute",
+                top: -32,
+                left: "50%",
+                transform: "translateX(-50%)",
+                zIndex: 50,
+                whiteSpace: "nowrap",
+                pointerEvents: "none",
               }}
             >
-              Click to flip &middot; Hover to tilt
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "4px 10px",
+                  borderRadius: 6,
+                  backgroundColor: "rgba(0,0,0,0.75)",
+                  color: "#fff",
+                  fontSize: 11,
+                  fontWeight: 500,
+                  letterSpacing: "0.02em",
+                }}
+              >
+                Click to flip &middot; Hover to tilt
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-      {/* 3D card container - entry spin */}
-      <motion.div
-        initial={{ rotateY: 360 }}
-        animate={{ rotateY: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        style={{
-          width: "100%",
-          height: "100%",
-          transformStyle: "preserve-3d",
-        }}
-      >
-        {/* Inner - tilt + flip */}
+        {/* 3D card container - entry spin */}
         <motion.div
-          animate={{
-            rotateX: tilt.x,
-            rotateY: tilt.y + flipY,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 30,
-          }}
+          initial={{ rotateY: 360 }}
+          animate={{ rotateY: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           style={{
             width: "100%",
             height: "100%",
             transformStyle: "preserve-3d",
           }}
         >
-          {/* Front face */}
-          <div
+          {/* Inner - tilt + flip */}
+          <motion.div
+            animate={{
+              rotateX: tilt.x,
+              rotateY: tilt.y + flipY,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 300,
+              damping: 30,
+            }}
             style={{
-              position: "absolute",
               width: "100%",
               height: "100%",
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              borderRadius: 12,
-              overflow: "hidden",
+              transformStyle: "preserve-3d",
             }}
           >
-            {front}
-          </div>
+            {/* Front face */}
+            <div
+              style={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+                borderRadius: 12,
+                overflow: "hidden",
+              }}
+            >
+              {front}
+            </div>
 
-          {/* Back face */}
-          <div
-            style={{
-              position: "absolute",
-              width: "100%",
-              height: "100%",
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
-              borderRadius: 12,
-              overflow: "hidden",
-            }}
-          >
-            {back}
-          </div>
+            {/* Back face */}
+            <div
+              style={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+                transform: "rotateY(180deg)",
+                borderRadius: 12,
+                overflow: "hidden",
+              }}
+            >
+              {back}
+            </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   );
 }

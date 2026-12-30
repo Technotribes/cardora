@@ -346,7 +346,7 @@ export default function RoyalPalaceTemplate({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.55 }}
-          className="text-center text-5xl font-bold tracking-wide sm:text-7xl"
+          className="text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-bold tracking-wide sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           style={{
             color: GOLD_LIGHT,
             textShadow: `0 0 30px rgba(218,165,32,0.3), 0 2px 4px rgba(0,0,0,0.5)`,
@@ -374,7 +374,7 @@ export default function RoyalPalaceTemplate({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.85 }}
-          className="text-center text-5xl font-bold tracking-wide sm:text-7xl"
+          className="text-center leading-none text-[length:min(3rem,var(--name-fit,3rem))] font-bold tracking-wide sm:text-[length:min(4.5rem,var(--name-fit,4.5rem))]"
           style={{
             color: GOLD_LIGHT,
             textShadow: `0 0 30px rgba(218,165,32,0.3), 0 2px 4px rgba(0,0,0,0.5)`,
@@ -662,7 +662,7 @@ export default function RoyalPalaceTemplate({
                 ).map((item) => (
                   <motion.div
                     key={item.label}
-                    className="rounded-lg border px-2 py-4"
+                    className="rounded-lg border px-1 py-4 sm:px-2"
                     style={{
                       borderColor: GOLD_DIM,
                       background: "rgba(218,165,32,0.04)",
@@ -673,7 +673,7 @@ export default function RoyalPalaceTemplate({
                     }}
                   >
                     <p
-                      className="text-3xl font-bold sm:text-4xl"
+                      className="whitespace-nowrap text-2xl font-bold sm:text-4xl"
                       style={{
                         color: GOLD_LIGHT,
                         textShadow: "0 0 15px rgba(218,165,32,0.3)",
@@ -682,7 +682,7 @@ export default function RoyalPalaceTemplate({
                       {String(item.value).padStart(2, "0")}
                     </p>
                     <p
-                      className="mt-1 text-[10px] uppercase tracking-[0.15em]"
+                      className="whitespace-nowrap mt-1 text-[10px] uppercase tracking-normal sm:tracking-[0.15em]"
                       style={{ color: GOLD }}
                     >
                       {item.label}
