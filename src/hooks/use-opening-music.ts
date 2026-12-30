@@ -3,9 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFadingTrack, type FadingTrack } from "@/lib/fading-track";
 
-export function useOpeningMusic(source: string) {
+const FIRST_GESTURES = ["click", "keyup"] as const;
+
+export function useOpeningMusic(source: string, { startsOnArrival = false } = {}) {
   const trackRef = useRef<FadingTrack | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(startsOnArrival);
+  const [isAwaitingGesture, setIsAwaitingGesture] = useState(startsOnArrival);
 
   useEffect(() => {
     const track = createFadingTrack(source);
@@ -16,6 +19,29 @@ export function useOpeningMusic(source: string) {
       setIsPlaying(false);
     };
   }, [source]);
+
+  useEffect(() => {
+    if (!startsOnArrival) return;
+    let hasEnded = false;
+
+    const stopListening = () => {
+      hasEnded = true;
+      FIRST_GESTURES.forEach((gesture) => document.removeEventListener(gesture, attempt));
+    };
+    const attempt = () => {
+      void trackRef.current?.play().then((hasStarted) => {
+        if (!hasStarted || hasEnded) return;
+        stopListening();
+        setIsAwaitingGesture(false);
+      });
+    };
+
+    setIsPlaying(true);
+    setIsAwaitingGesture(true);
+    FIRST_GESTURES.forEach((gesture) => document.addEventListener(gesture, attempt));
+    attempt();
+    return stopListening;
+  }, [source, startsOnArrival]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -44,5 +70,7 @@ export function useOpeningMusic(source: string) {
     trackRef.current?.rewind();
   }, [stop]);
 
-  return { isPlaying, start, stop, restartOnNextPlay };
+  const toggle = isPlaying && !isAwaitingGesture ? stop : start;
+
+  return { isPlaying, start, stop, toggle, restartOnNextPlay };
 }
