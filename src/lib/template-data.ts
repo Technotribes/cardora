@@ -83,6 +83,18 @@ export const TEMPLATES: Template[] = [
     features: ["Opening palace doors", "Mobile-friendly design", "Editable wording", "Share via link"],
   },
   {
+    id: "kamal-bagh",
+    name: "Kamal Bagh",
+    category: "Wedding Invitations",
+    price: "C$49.99",
+    description: "A golden temple gives way to a palace in bloom - painted garden pavilions, a flower-lined aisle and an elephant beside a lotus pond.",
+    tags: ["Wedding", "Animated", "Garden"],
+    colors: { bg: "from-[#F9E2D6] to-[#FFF8EF]", accent: "#B98D4C", text: "#59463B" },
+    style: "wedding",
+    includes: ["Animated opening", "Celebration timeline", "Bride & groom introduction", "Photo gallery", "Live countdown", "RSVP form", "Venue directions", "Guest information"],
+    features: ["Painted palace scenes", "Mobile-friendly design", "Editable wording", "Share via link"],
+  },
+  {
     id: "noir-atelier",
     name: "Noir Atelier",
     category: "Business Cards",

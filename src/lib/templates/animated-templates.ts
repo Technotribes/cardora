@@ -266,6 +266,15 @@ export const animatedTemplates: AnimatedTemplate[] = [
     showsOnlySampleUntilPaid: true,
   },
   {
+    id: "kamal-bagh",
+    name: "Kamal Bagh",
+    description: "A golden temple opens onto a pastel palace, garden pavilions and an elephant by a lotus pond",
+    category: "Premium",
+    preview: "🐘",
+    features: ["painted palace opening", "celebration timeline", "live countdown"],
+    showsOnlySampleUntilPaid: true,
+  },
+  {
     id: "the-maharani",
     name: "The Maharani",
     description: "A wax-sealed envelope opens onto a floral arch, drifting petals and golden palace celebrations",

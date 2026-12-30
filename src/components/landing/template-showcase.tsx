@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { CoverThumbnail } from "@/components/animated-invite/jardin-eternel/cover-thumbnail";
 import { RoyalDarbarThumbnail } from "@/components/animated-invite/royal-darbar/cover-thumbnail";
+import { KamalBaghThumbnail } from "@/components/animated-invite/kamal-bagh/cover-thumbnail";
 import { type Template, CATEGORIES, TEMPLATES } from "@/lib/template-data";
 
 
@@ -407,6 +408,7 @@ function GlobalPreview({ t }: { t: Template }) {
 function TemplatePreview({ template }: { template: Template }) {
   if (template.id === "jardin-eternel") return <CoverThumbnail />;
   if (template.id === "the-royal-darbar") return <RoyalDarbarThumbnail />;
+  if (template.id === "kamal-bagh") return <KamalBaghThumbnail />;
   switch (template.style) {
     case "wedding": return <WeddingPreview t={template} />;
     case "business": return <BusinessPreview t={template} />;
